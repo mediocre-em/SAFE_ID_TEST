@@ -1,0 +1,148 @@
+{
+  "tactic_clusters": [
+    {
+      "patterns": [
+        "Smart Home Devices",
+        "Digital Monitoring",
+        "Trauma Response",
+        "Location Tracking",
+        "Social Media Location Tracking",
+        "Victim Disclosure",
+        "Online Harassment"
+      ],
+      "size": 7,
+      "connections": 18
+    }
+  ],
+  "gateway_patterns": [
+    {
+      "pattern": "Location Tracking",
+      "connects_to": [
+        "Smart Home Devices",
+        "Digital Monitoring",
+        "Trauma Response",
+        "Social Media Location Tracking",
+        "Victim Disclosure",
+        "Online Harassment"
+      ],
+      "num_connections": 6,
+      "total_cooccurrences": 7,
+      "gateway_score": 42
+    },
+    {
+      "pattern": "Smart Home Devices",
+      "connects_to": [
+        "Trauma Response",
+        "Digital Monitoring",
+        "Location Tracking",
+        "Social Media Location Tracking",
+        "Victim Disclosure",
+        "Online Harassment"
+      ],
+      "num_connections": 6,
+      "total_cooccurrences": 7,
+      "gateway_score": 42
+    },
+    {
+      "pattern": "Digital Monitoring",
+      "connects_to": [
+        "Smart Home Devices",
+        "Trauma Response",
+        "Location Tracking",
+        "Victim Disclosure",
+        "Online Harassment"
+      ],
+      "num_connections": 5,
+      "total_cooccurrences": 5,
+      "gateway_score": 25
+    },
+    {
+      "pattern": "Online Harassment",
+      "connects_to": [
+        "Smart Home Devices",
+        "Digital Monitoring",
+        "Trauma Response",
+        "Location Tracking",
+        "Victim Disclosure"
+      ],
+      "num_connections": 5,
+      "total_cooccurrences": 5,
+      "gateway_score": 25
+    },
+    {
+      "pattern": "Trauma Response",
+      "connects_to": [
+        "Smart Home Devices",
+        "Digital Monitoring",
+        "Location Tracking",
+        "Victim Disclosure",
+        "Online Harassment"
+      ],
+      "num_connections": 5,
+      "total_cooccurrences": 5,
+      "gateway_score": 25
+    },
+    {
+      "pattern": "Victim Disclosure",
+      "connects_to": [
+        "Smart Home Devices",
+        "Digital Monitoring",
+        "Trauma Response",
+        "Location Tracking",
+        "Online Harassment"
+      ],
+      "num_connections": 5,
+      "total_cooccurrences": 5,
+      "gateway_score": 25
+    },
+    {
+      "pattern": "Social Media Location Tracking",
+      "connects_to": [
+        "Location Tracking",
+        "Smart Home Devices"
+      ],
+      "num_connections": 2,
+      "total_cooccurrences": 2,
+      "gateway_score": 4
+    }
+  ],
+  "platform_tactics": {
+    "Ring/Smart Home": [
+      {
+        "pattern": "Smart Home Devices",
+        "count": 3
+      },
+      {
+        "pattern": "Location Tracking",
+        "count": 2
+      },
+      {
+        "pattern": "Social Media Location Tracking",
+        "count": 1
+      },
+      {
+        "pattern": "Trauma Response",
+        "count": 1
+      },
+      {
+        "pattern": "Digital Monitoring",
+        "count": 1
+      }
+    ],
+    "Instagram": [
+      {
+        "pattern": "Location Tracking",
+        "count": 1
+      },
+      {
+        "pattern": "Smart Home Devices",
+        "count": 1
+      },
+      {
+        "pattern": "Social Media Location Tracking",
+        "count": 1
+      }
+    ]
+  },
+  "cooccurrence_matrix_size": 17
+}

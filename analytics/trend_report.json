@@ -1,0 +1,38 @@
+{
+  "analysis_period_days": 90,
+  "total_items_analyzed": 7,
+  "emerging_patterns": [
+    {
+      "pattern": "Smart Home Devices",
+      "growth_rate": "NEW",
+      "velocity": 3,
+      "current_count": 3,
+      "previous_count": 0,
+      "classification": "NEW"
+    }
+  ],
+  "platform_trends": {
+    "Ring/Smart Home Devices": {
+      "total_mentions": 3,
+      "recent_mentions": 3,
+      "growth_rate": "NEW",
+      "first_seen": "2025-11-17T23:53:46.899815",
+      "last_seen": "2025-11-17T23:53:46.899998"
+    },
+    "Meta": {
+      "total_mentions": 1,
+      "recent_mentions": 1,
+      "growth_rate": 0,
+      "first_seen": "2025-11-17T23:53:46.899828",
+      "last_seen": "2025-11-17T23:53:46.899828"
+    },
+    "Instagram": {
+      "total_mentions": 1,
+      "recent_mentions": 1,
+      "growth_rate": 0,
+      "first_seen": "2025-11-17T23:53:46.899828",
+      "last_seen": "2025-11-17T23:53:46.899828"
+    }
+  },
+  "generated_at": "2025-11-18T09:34:03.592803"
+}
