@@ -5,17 +5,23 @@ __pycache__/
 *.so
 .Python
 venv/
+ENV/
 env/
 *.egg-info/
+dist/
+build/
 
-# Environment
-.env
-.env.local
+# Streamlit
+.streamlit/
 
-# Data
-data/rss_cache/
-*.sqlite
+# Database
 *.db
+*.sqlite
+*.sql.backup
+
+# Data files (large)
+*.faiss
+*.pkl
 
 # IDE
 .vscode/
@@ -23,9 +29,13 @@ data/rss_cache/
 *.swp
 *.swo
 
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+.cache/
+
 # OS
 .DS_Store
 Thumbs.db
-
-# Logs
-*.log
