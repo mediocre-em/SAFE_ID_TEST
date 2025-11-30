@@ -379,6 +379,101 @@ async def get_signal_classifications(
     }
 
 
+@app.get("/api/v1/signals/{signal_id}/provenance")
+async def get_signal_provenance(
+    signal_id: str,
+    tenant_id: str = Depends(get_tenant_id),
+    client_id: str = Depends(rate_limit)
+):
+    """Get provenance information for a signal."""
+    from .database import get_cursor
+    import json
+
+    with get_cursor() as cursor:
+        # Get signal_provenance
+        cursor.execute(
+            """
+            SELECT sp.id, sp.signal_id, sp.doc_id, sp.event_unit_id,
+                   sp.source_metadata, sp.created_at, sp.created_by
+            FROM signal_provenance sp
+            WHERE sp.signal_id = %s
+            ORDER BY sp.created_at DESC
+            LIMIT 1
+            """,
+            (signal_id,)
+        )
+        prov = cursor.fetchone()
+
+        if not prov:
+            return {
+                "signal_id": signal_id,
+                "provenance": None,
+                "message": "No provenance record found"
+            }
+
+        metadata = prov.get('source_metadata', {})
+        if isinstance(metadata, str):
+            metadata = json.loads(metadata)
+
+        return {
+            "signal_id": signal_id,
+            "provenance": {
+                "id": prov['id'],
+                "doc_id": prov['doc_id'],
+                "event_unit_id": prov['event_unit_id'],
+                "source_metadata": metadata,
+                "created_at": prov['created_at'].isoformat() if prov['created_at'] else None,
+                "created_by": prov['created_by']
+            }
+        }
+
+
+@app.get("/api/v1/signals/{signal_id}/ttp-provenance")
+async def get_signal_ttp_provenance(
+    signal_id: str,
+    client_id: str = Depends(rate_limit)
+):
+    """Get TTP provenance records for a signal."""
+    from .database import get_cursor
+
+    with get_cursor() as cursor:
+        cursor.execute(
+            """
+            SELECT tp.id, tp.ttp_id, tp.doc_id, tp.event_unit_id,
+                   tp.proof_text, tp.rationale, tp.model_version,
+                   tp.hash, tp.created_at,
+                   t.ttp_code, t.name as ttp_name
+            FROM ttp_provenance tp
+            LEFT JOIN ttps t ON tp.ttp_id = t.id
+            WHERE tp.signal_id = %s
+            ORDER BY tp.created_at DESC
+            """,
+            (signal_id,)
+        )
+        provenance = cursor.fetchall()
+
+        return {
+            "signal_id": signal_id,
+            "ttp_provenance": [
+                {
+                    "id": p['id'],
+                    "ttp_id": p['ttp_id'],
+                    "ttp_code": p.get('ttp_code'),
+                    "ttp_name": p.get('ttp_name'),
+                    "doc_id": p['doc_id'],
+                    "event_unit_id": p['event_unit_id'],
+                    "proof_text": p['proof_text'],
+                    "rationale": p['rationale'],
+                    "model_version": p['model_version'],
+                    "hash": p['hash'],
+                    "created_at": p['created_at'].isoformat() if p['created_at'] else None
+                }
+                for p in provenance
+            ],
+            "count": len(provenance)
+        }
+
+
 # Pattern endpoints
 @app.post("/api/v1/patterns")
 async def create_pattern(

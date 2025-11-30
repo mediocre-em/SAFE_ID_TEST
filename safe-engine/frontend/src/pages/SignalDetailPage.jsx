@@ -7,7 +7,7 @@ import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import {
   Signal, FileText, AlertTriangle, Tag, Shield, Activity,
-  ChevronRight, Clock, CheckCircle, BookOpen
+  ChevronRight, Clock, CheckCircle, BookOpen, History, Link2
 } from 'lucide-react';
 import apiClient from '../api/client';
 
@@ -34,6 +34,8 @@ export default function SignalDetailPage() {
   const { signalId } = useParams();
   const [signal, setSignal] = useState(null);
   const [classifications, setClassifications] = useState(null);
+  const [provenance, setProvenance] = useState(null);
+  const [ttpProvenance, setTtpProvenance] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -54,6 +56,22 @@ export default function SignalDetailPage() {
         } catch (e) {
           // Classifications may not exist yet
           console.log('No classifications available');
+        }
+
+        // Fetch provenance
+        try {
+          const provData = await apiClient.getSignalProvenance(signalId);
+          setProvenance(provData.provenance);
+        } catch (e) {
+          console.log('No provenance available');
+        }
+
+        // Fetch TTP provenance
+        try {
+          const ttpProvData = await apiClient.getTTPProvenance(signalId);
+          setTtpProvenance(ttpProvData.ttp_provenance || []);
+        } catch (e) {
+          console.log('No TTP provenance available');
         }
 
       } catch (err) {
@@ -295,6 +313,106 @@ export default function SignalDetailPage() {
           </div>
         </div>
       )}
+
+      {/* Provenance & Evidence Chain */}
+      <div
+        className="rounded-lg p-6"
+        style={{ backgroundColor: 'rgb(31, 41, 55)', border: '1px solid rgb(55, 65, 81)' }}
+      >
+        <div className="flex items-center gap-2 mb-4">
+          <History size={20} style={{ color: 'rgb(139, 92, 246)' }} />
+          <h2 className="text-lg font-semibold" style={{ color: 'rgb(243, 244, 246)' }}>
+            Provenance & Evidence Chain
+          </h2>
+        </div>
+
+        {/* Signal Provenance */}
+        {provenance ? (
+          <div
+            className="p-4 rounded-lg mb-4"
+            style={{ backgroundColor: 'rgb(17, 24, 39)' }}
+          >
+            <div className="flex items-center gap-2 mb-2">
+              <Link2 size={14} style={{ color: 'rgb(34, 197, 94)' }} />
+              <span className="text-sm font-medium" style={{ color: 'rgb(243, 244, 246)' }}>
+                Signal Source
+              </span>
+            </div>
+            <div className="grid grid-cols-2 gap-2 text-sm">
+              {provenance.doc_id && (
+                <div>
+                  <span style={{ color: 'rgb(107, 114, 128)' }}>Document: </span>
+                  <Link
+                    to={`/documents/${provenance.doc_id}`}
+                    className="hover:underline"
+                    style={{ color: 'rgb(96, 165, 250)' }}
+                  >
+                    #{provenance.doc_id}
+                  </Link>
+                </div>
+              )}
+              {provenance.event_unit_id && (
+                <div>
+                  <span style={{ color: 'rgb(107, 114, 128)' }}>Event Unit: </span>
+                  <span style={{ color: 'rgb(243, 244, 246)' }}>#{provenance.event_unit_id}</span>
+                </div>
+              )}
+              {provenance.created_at && (
+                <div>
+                  <span style={{ color: 'rgb(107, 114, 128)' }}>Created: </span>
+                  <span style={{ color: 'rgb(243, 244, 246)' }}>{new Date(provenance.created_at).toLocaleString()}</span>
+                </div>
+              )}
+            </div>
+          </div>
+        ) : (
+          <p className="text-sm" style={{ color: 'rgb(107, 114, 128)' }}>
+            No signal provenance record available.
+          </p>
+        )}
+
+        {/* TTP Provenance */}
+        {ttpProvenance.length > 0 && (
+          <div className="mt-4">
+            <div className="flex items-center gap-2 mb-2">
+              <Tag size={14} style={{ color: 'rgb(239, 68, 68)' }} />
+              <span className="text-sm font-medium" style={{ color: 'rgb(243, 244, 246)' }}>
+                TTP Evidence ({ttpProvenance.length})
+              </span>
+            </div>
+            <div className="space-y-2">
+              {ttpProvenance.map((prov, idx) => (
+                <div
+                  key={idx}
+                  className="p-3 rounded-lg"
+                  style={{ backgroundColor: 'rgb(17, 24, 39)' }}
+                >
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="font-mono text-sm font-medium" style={{ color: 'rgb(239, 68, 68)' }}>
+                      {prov.ttp_code || 'Unknown TTP'}
+                    </span>
+                    <span className="text-xs font-mono" style={{ color: 'rgb(107, 114, 128)' }}>
+                      Hash: {prov.hash?.substring(0, 16)}...
+                    </span>
+                  </div>
+                  {prov.proof_text && (
+                    <div className="text-xs mb-2" style={{ color: 'rgb(156, 163, 175)' }}>
+                      <span className="font-medium">Evidence: </span>
+                      {prov.proof_text.length > 200 ? prov.proof_text.substring(0, 200) + '...' : prov.proof_text}
+                    </div>
+                  )}
+                  {prov.rationale && (
+                    <div className="text-xs" style={{ color: 'rgb(107, 114, 128)' }}>
+                      <span className="font-medium">Rationale: </span>
+                      {prov.rationale}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
 
       {/* Navigation */}
       <div className="flex justify-between pt-4">

@@ -408,6 +408,45 @@ class SAFEApiClient {
     return this.request(`/api/v1/ingest/documents?limit=${limit}&offset=${offset}`);
   }
 
+  // ===========================================================================
+  // SNAPSHOT API
+  // ===========================================================================
+
+  async createSnapshot(docId, outputType = 'intelligence_package', audienceType = 'practitioner', description = null) {
+    return this.request(`/documents/${docId}/snapshots`, {
+      method: 'POST',
+      body: JSON.stringify({
+        output_type: outputType,
+        audience_type: audienceType,
+        description,
+      }),
+    });
+  }
+
+  async getSnapshots(docId) {
+    return this.request(`/documents/${docId}/snapshots`);
+  }
+
+  async getSnapshot(docId, snapshotId) {
+    return this.request(`/documents/${docId}/snapshots/${snapshotId}`);
+  }
+
+  async verifySnapshot(docId, snapshotId) {
+    return this.request(`/documents/${docId}/snapshots/${snapshotId}/verify`);
+  }
+
+  // ===========================================================================
+  // PROVENANCE API
+  // ===========================================================================
+
+  async getSignalProvenance(signalId) {
+    return this.request(`/api/v1/signals/${signalId}/provenance`);
+  }
+
+  async getTTPProvenance(signalId) {
+    return this.request(`/api/v1/signals/${signalId}/ttp-provenance`);
+  }
+
   async batchUpload(contents, sourceChannel = 'batch_upload') {
     return this.request('/api/v1/upload/batch', {
       method: 'POST',

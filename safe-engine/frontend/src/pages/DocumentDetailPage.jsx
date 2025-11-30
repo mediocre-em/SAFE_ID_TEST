@@ -7,7 +7,7 @@ import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import {
   FileText, Clock, CheckCircle, XCircle, AlertTriangle,
-  ChevronRight, Activity, Layers, Signal, RefreshCw
+  ChevronRight, Activity, Layers, Signal, RefreshCw, Camera, Download
 } from 'lucide-react';
 import apiClient from '../api/client';
 
@@ -35,6 +35,9 @@ export default function DocumentDetailPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [refreshing, setRefreshing] = useState(false);
+  const [snapshots, setSnapshots] = useState([]);
+  const [creatingSnapshot, setCreatingSnapshot] = useState(false);
+  const [snapshotResult, setSnapshotResult] = useState(null);
 
   const fetchData = async () => {
     try {
@@ -52,6 +55,15 @@ export default function DocumentDetailPage() {
       const signalData = await apiClient.searchSignals({ doc_id: docId, page_size: 50 });
       setSignals(signalData.results || []);
 
+      // Fetch snapshots for this document
+      try {
+        const snapshotData = await apiClient.getSnapshots(docId);
+        setSnapshots(snapshotData || []);
+      } catch (e) {
+        // Snapshots may not exist yet
+        console.log('No snapshots available');
+      }
+
     } catch (err) {
       setError(err.message);
     } finally {
@@ -67,6 +79,22 @@ export default function DocumentDetailPage() {
   const handleRefresh = () => {
     setRefreshing(true);
     fetchData();
+  };
+
+  const handleCreateSnapshot = async () => {
+    setCreatingSnapshot(true);
+    setSnapshotResult(null);
+    try {
+      const result = await apiClient.createSnapshot(docId);
+      setSnapshotResult({ success: true, data: result });
+      // Refresh snapshots list
+      const snapshotData = await apiClient.getSnapshots(docId);
+      setSnapshots(snapshotData || []);
+    } catch (err) {
+      setSnapshotResult({ success: false, error: err.message });
+    } finally {
+      setCreatingSnapshot(false);
+    }
   };
 
   if (loading) {
@@ -334,6 +362,85 @@ export default function DocumentDetailPage() {
           </div>
         </div>
       )}
+
+      {/* Forensic Snapshots */}
+      <div
+        className="rounded-lg overflow-hidden"
+        style={{ backgroundColor: 'rgb(31, 41, 55)', border: '1px solid rgb(55, 65, 81)' }}
+      >
+        <div className="px-6 py-4 flex items-center justify-between" style={{ borderBottom: '1px solid rgb(55, 65, 81)' }}>
+          <div className="flex items-center gap-2">
+            <Camera size={20} style={{ color: 'rgb(139, 92, 246)' }} />
+            <h2 className="text-lg font-semibold" style={{ color: 'rgb(243, 244, 246)' }}>
+              Forensic Snapshots
+            </h2>
+          </div>
+          <button
+            onClick={handleCreateSnapshot}
+            disabled={creatingSnapshot || signals.length === 0}
+            className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium disabled:opacity-50"
+            style={{ backgroundColor: 'rgb(139, 92, 246)', color: 'white' }}
+          >
+            {creatingSnapshot ? (
+              <>
+                <RefreshCw size={14} className="animate-spin" />
+                Creating...
+              </>
+            ) : (
+              <>
+                <Camera size={14} />
+                Create Snapshot
+              </>
+            )}
+          </button>
+        </div>
+
+        {/* Snapshot result message */}
+        {snapshotResult && (
+          <div
+            className="mx-6 mt-4 p-3 rounded-lg text-sm"
+            style={{
+              backgroundColor: snapshotResult.success ? 'rgba(34, 197, 94, 0.1)' : 'rgba(239, 68, 68, 0.1)',
+              border: `1px solid ${snapshotResult.success ? 'rgb(34, 197, 94)' : 'rgb(239, 68, 68)'}`,
+              color: snapshotResult.success ? 'rgb(34, 197, 94)' : 'rgb(239, 68, 68)'
+            }}
+          >
+            {snapshotResult.success
+              ? `Snapshot created successfully! ID: ${snapshotResult.data?.output_id} (${snapshotResult.data?.signal_count} signals)`
+              : `Failed: ${snapshotResult.error}`
+            }
+          </div>
+        )}
+
+        {/* Existing snapshots */}
+        <div className="p-4">
+          {snapshots.length > 0 ? (
+            <div className="space-y-2">
+              {snapshots.map((snap) => (
+                <div
+                  key={snap.output_id}
+                  className="flex items-center justify-between p-3 rounded-lg"
+                  style={{ backgroundColor: 'rgb(17, 24, 39)' }}
+                >
+                  <div>
+                    <p className="font-medium" style={{ color: 'rgb(243, 244, 246)' }}>
+                      Snapshot #{snap.output_id}
+                    </p>
+                    <p className="text-xs" style={{ color: 'rgb(107, 114, 128)' }}>
+                      {snap.audience_type} • {snap.signal_count} signals • {snap.snapshot_time ? new Date(snap.snapshot_time).toLocaleString() : 'N/A'}
+                    </p>
+                  </div>
+                  <Download size={16} style={{ color: 'rgb(156, 163, 175)' }} />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="text-sm text-center py-4" style={{ color: 'rgb(107, 114, 128)' }}>
+              No snapshots yet. Create one to capture the current state of all signals.
+            </p>
+          )}
+        </div>
+      </div>
 
       {/* Custody Chain */}
       {status?.custody_chain?.length > 0 && (
