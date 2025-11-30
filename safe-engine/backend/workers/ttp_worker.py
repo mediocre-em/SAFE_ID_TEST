@@ -25,6 +25,7 @@ from backend.queue import get_job_queue, Job, QUEUE_TTPS
 from backend.database import get_cursor
 from backend.database.connection import get_default_tenant_id
 from backend.mcp import get_mcp_server
+from backend.utils.hashing import compute_ttp_mapping_hash
 
 logging.basicConfig(
     level=os.getenv("LOG_LEVEL", "INFO"),
@@ -95,6 +96,40 @@ def update_behaviour_with_ttp(behaviour_id: str, ttp_id: str, confidence: float)
             (ttp_id, confidence, behaviour_id)
         )
 
+
+def create_signal_ttp_mapping(signal_id: str, ttp_id: str, doc_id: int,
+                               event_unit_id: int, run_id: int,
+                               confidence: float, rationale: str,
+                               context_snippet: str = "") -> int:
+    """
+    Create a signal_ttp_map entry with computed hash.
+
+    Returns the mapping ID.
+    """
+    # Compute forensic hash
+    mapping_hash = compute_ttp_mapping_hash(
+        signal_id=signal_id,
+        doc_id=doc_id,
+        event_unit_id=event_unit_id or 0,
+        ttp_id=ttp_id,
+        confidence=confidence,
+        context_snippet=context_snippet or ""
+    )
+
+    with get_cursor() as cursor:
+        cursor.execute(
+            """
+            INSERT INTO signal_ttp_map (
+                signal_id, ttp_id, doc_id, event_unit_id, run_id,
+                confidence, rationale, context_snippet, model_version, hash
+            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+            RETURNING id
+            """,
+            (signal_id, ttp_id, doc_id, event_unit_id, run_id,
+             confidence, rationale, context_snippet, "mcp_mapping_v1", mapping_hash)
+        )
+        return cursor.fetchone()["id"]
+
 def process_ttp_job(job: Job) -> bool:
     """Process a single TTP mapping job."""
     doc_id = job.payload["doc_id"]
@@ -118,6 +153,7 @@ def process_ttp_job(job: Job) -> bool:
             mapping = map_behaviour_to_ttp(beh, mcp)
             if mapping and mapping.get("ttp_code"):
                 ttp_code = mapping["ttp_code"]
+                confidence = mapping.get("confidence", 0.7)
                 ttp_id = get_or_create_ttp(
                     ttp_code=ttp_code,
                     name=mapping.get("name", ttp_code),
@@ -125,7 +161,20 @@ def process_ttp_job(job: Job) -> bool:
                     harm_category=mapping.get("harm_category", "general"),
                     mechanism=mapping.get("mechanism", "unknown")
                 )
-                update_behaviour_with_ttp(beh["id"], ttp_id, mapping.get("confidence", 0.7))
+                update_behaviour_with_ttp(beh["id"], ttp_id, confidence)
+
+                # Create signal_ttp_map entry with forensic hash
+                create_signal_ttp_mapping(
+                    signal_id=str(beh["signal_id"]),
+                    ttp_id=ttp_id,
+                    doc_id=doc_id,
+                    event_unit_id=None,  # Behaviour units don't have event_unit_id
+                    run_id=run_id,
+                    confidence=confidence,
+                    rationale=mapping.get("rationale", ""),
+                    context_snippet=beh.get("behaviour_text", "")[:500]
+                )
+
                 mapped_count += 1
                 ttp_counts[ttp_code] = ttp_counts.get(ttp_code, 0) + 1
         with get_cursor() as cursor:

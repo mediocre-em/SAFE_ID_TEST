@@ -131,21 +131,24 @@ def compute_silo_hash(signal_id: str, silo: str,
     })
 
 
-def compute_ttp_mapping_hash(signal_id: str, ttp_id: str,
-                             confidence: float, proof_text: str) -> str:
+def compute_ttp_mapping_hash(signal_id: str, doc_id: int, event_unit_id: int,
+                             ttp_id: str, confidence: float,
+                             context_snippet: str = "") -> str:
     """
     Compute hash for a TTP mapping.
 
     Args:
         signal_id: The signal being mapped
+        doc_id: Source document ID
+        event_unit_id: Source event unit ID
         ttp_id: The TTP being mapped to
         confidence: Confidence score (0-1)
-        proof_text: Evidence text supporting the mapping
+        context_snippet: Context text from the source
 
     Returns:
         SHA256 hexadecimal digest (64 characters)
     """
-    content = f"{signal_id}|{ttp_id}|{confidence}|{proof_text}"
+    content = f"{signal_id}|{doc_id}|{event_unit_id}|{ttp_id}|{confidence}|{context_snippet or ''}"
     return hash_text(content)
 
 
