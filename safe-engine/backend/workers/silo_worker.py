@@ -25,6 +25,7 @@ from backend.queue import get_job_queue, Job, QUEUE_SILOS
 from backend.database import get_cursor
 from backend.database.connection import get_default_tenant_id
 from backend.mcp import get_mcp_server
+from backend.utils.hashing import compute_silo_hash
 
 logging.basicConfig(
     level=os.getenv("LOG_LEVEL", "INFO"),
@@ -79,19 +80,52 @@ def store_classifications(doc_id, run_id, classifications, tenant_id):
             silo_code = cls.get("silo_code")
             if not signal_id or not silo_code:
                 continue
+
+            # Build view payload for hashing
+            view_payload = {
+                "domain_classification": cls.get("domain_classification", "general"),
+                "confidence_band": cls.get("confidence_band", "MEDIUM"),
+                "bias_notes": cls.get("bias_notes"),
+                "adversarial_notes": cls.get("adversarial_notes"),
+                "metadata": cls.get("metadata", {}),
+            }
+
+            # Get current version number
+            cursor.execute(
+                "SELECT COUNT(*) as version_count FROM silo_classifications WHERE signal_id=%s AND silo_code=%s AND tenant_id=%s",
+                (signal_id, silo_code, tenant_id)
+            )
+            version_count = cursor.fetchone()["version_count"]
+            view_version = version_count + 1
+
+            # Compute silo hash
+            silo_hash = compute_silo_hash(
+                signal_id=str(signal_id),
+                silo=silo_code,
+                view_version=view_version,
+                view_payload=view_payload
+            )
+
             cursor.execute(
                 "SELECT id FROM silo_classifications WHERE signal_id=%s AND silo_code=%s AND tenant_id=%s",
                 (signal_id, silo_code, tenant_id)
             )
             if cursor.fetchone():
+                # Update existing - compute new hash for updated version
                 cursor.execute(
-                    "UPDATE silo_classifications SET domain_classification=%s, confidence_band=%s WHERE signal_id=%s AND silo_code=%s AND tenant_id=%s",
-                    (cls.get("domain_classification","general"), cls.get("confidence_band","MEDIUM"), signal_id, silo_code, tenant_id)
+                    """UPDATE silo_classifications
+                       SET domain_classification=%s, confidence_band=%s, hash=%s
+                       WHERE signal_id=%s AND silo_code=%s AND tenant_id=%s""",
+                    (cls.get("domain_classification","general"), cls.get("confidence_band","MEDIUM"),
+                     silo_hash, signal_id, silo_code, tenant_id)
                 )
             else:
+                # Insert new
                 cursor.execute(
-                    "INSERT INTO silo_classifications(signal_id,silo_code,tenant_id,domain_classification,confidence_band,classifier_version) VALUES(%s,%s,%s,%s,%s,%s)",
-                    (signal_id, silo_code, tenant_id, cls.get("domain_classification","general"), cls.get("confidence_band","MEDIUM"), "silo_worker_v1")
+                    """INSERT INTO silo_classifications(signal_id,silo_code,tenant_id,domain_classification,confidence_band,classifier_version,hash)
+                       VALUES(%s,%s,%s,%s,%s,%s,%s)""",
+                    (signal_id, silo_code, tenant_id, cls.get("domain_classification","general"),
+                     cls.get("confidence_band","MEDIUM"), "silo_worker_v1", silo_hash)
                 )
             stored += 1
     return stored
