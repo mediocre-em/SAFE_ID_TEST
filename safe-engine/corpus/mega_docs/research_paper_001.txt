@@ -1,0 +1,455 @@
+TECHNOLOGY-FACILITATED COERCIVE CONTROL:
+A SYSTEMATIC REVIEW AND CONCEPTUAL FRAMEWORK
+
+Journal of Family Violence Studies
+Volume 45, Issue 3, 2023
+
+Authors:
+Dr. Amanda Chen, University of Melbourne
+Dr. Sarah Williams, Monash University
+Professor James Brown, Australian National University
+
+--- Abstract ---
+
+Background: Technology-facilitated abuse has emerged as a significant dimension of intimate partner violence. However, understanding of how technology enables coercive control remains limited.
+
+Objectives: This systematic review examines the intersection of technology and coercive control in intimate relationships.
+
+Methods: We conducted a systematic review of peer-reviewed literature from 2015-2023, supplemented by grey literature and qualitative interviews with 45 survivors.
+
+Results: We identified six primary mechanisms through which technology facilitates coercive control: surveillance, isolation, harassment, psychological abuse, financial control, and post-separation abuse. We propose a conceptual framework integrating these mechanisms.
+
+Conclusions: Technology has fundamentally transformed the landscape of intimate partner violence. Responses must address technological dimensions of abuse alongside traditional forms.
+
+--- Page 1 ---
+
+INTRODUCTION
+
+The proliferation of digital technologies has transformed nearly every aspect of modern life, including intimate relationships. While technology offers many benefits, it has also created new tools and opportunities for those who perpetrate intimate partner violence (IPV).
+
+Coercive control, defined as a pattern of behaviour designed to dominate, isolate, and subordinate an intimate partner, has been increasingly recognised as the core dynamic of IPV (Stark, 2007). However, much of the foundational research on coercive control predates the widespread adoption of smartphones, social media, and connected devices.
+
+This paper examines how technology has changed the nature and experience of coercive control. We present findings from a systematic review of the literature and propose a conceptual framework for understanding technology-facilitated coercive control (TFCC).
+
+Research Questions:
+1. How does technology facilitate coercive control in intimate relationships?
+2. What patterns of technology-facilitated abuse do survivors experience?
+3. What are the impacts of technology-facilitated coercive control?
+4. How do existing frameworks need to adapt to address technological dimensions of abuse?
+
+--- Page 2 ---
+
+LITERATURE REVIEW
+
+Coercive Control
+
+Evan Stark's seminal work (2007) conceptualised coercive control as a "liberty crime" that entraps victims through a web of control tactics. Key elements include:
+
+1. Isolation - cutting off access to support networks
+2. Degradation - undermining self-worth and identity
+3. Exploitation - using resources including money and labour
+4. Intimidation - creating fear through threats and violence
+5. Regulation - controlling daily activities and routines
+
+This framework moved understanding of IPV beyond incident-based models to recognise the ongoing pattern of domination.
+
+Technology and IPV
+
+Early research on technology and IPV focused primarily on cyber-stalking (Spitzberg & Hoobler, 2002) and electronic harassment (Finn, 2004). These studies identified concerning patterns of technology misuse but largely treated them as discrete forms of abuse.
+
+More recent work has begun to integrate technology into broader understandings of IPV. Dragiewicz et al. (2018) proposed the term "technology-facilitated coercive control" to describe how perpetrators use digital technologies to implement traditional coercive control tactics.
+
+Harris and Woodlock (2019) identified a "digital coercive control scale" encompassing monitoring, control, and harassment dimensions. Their work highlighted that technology-facilitated abuse rarely occurs in isolation but is typically part of broader patterns of control.
+
+--- Page 3 ---
+
+METHODS
+
+Systematic Review
+
+We conducted a systematic review following PRISMA guidelines. Databases searched included PsycINFO, MEDLINE, Web of Science, and Google Scholar.
+
+Inclusion Criteria:
+- Peer-reviewed publications from 2015-2023
+- Focus on technology and intimate partner violence
+- English language publications
+- Empirical research (quantitative or qualitative)
+
+Search Terms:
+("technology" OR "digital" OR "cyber" OR "online" OR "smartphone" OR "social media")
+AND
+("intimate partner violence" OR "domestic violence" OR "family violence" OR "coercive control")
+
+Results:
+- Initial search: 2,456 articles
+- After duplicate removal: 1,892 articles
+- After title/abstract screening: 234 articles
+- After full-text review: 78 articles included
+
+Qualitative Component
+
+To supplement the literature review, we conducted semi-structured interviews with 45 survivors of technology-facilitated abuse recruited through domestic violence services.
+
+Interview Topics:
+- Forms of technology-facilitated abuse experienced
+- Impact on safety and wellbeing
+- Intersection with other abuse tactics
+- Experience with services and support
+
+--- Page 4 ---
+
+FINDINGS: MECHANISMS OF TECHNOLOGY-FACILITATED COERCIVE CONTROL
+
+Our analysis identified six primary mechanisms through which technology facilitates coercive control.
+
+Mechanism 1: Surveillance
+
+Technology enables unprecedented surveillance capabilities. Perpetrators use:
+
+a) Commercial Stalkerware
+Software marketed for "employee monitoring" or "parental control" that provides:
+- Real-time GPS tracking
+- Access to messages and calls
+- Keystroke logging
+- Remote microphone activation
+
+Our review found 23 studies documenting stalkerware use, with prevalence estimates ranging from 15-67% among IPV survivors.
+
+b) Account Compromise
+Using known or guessed passwords to access:
+- Email accounts
+- Social media
+- Cloud storage
+- Banking applications
+
+c) Connected Devices
+Exploiting smart home devices, including:
+- Security cameras
+- Smart speakers
+- Connected appliances
+- Vehicle tracking
+
+Interview Data:
+"He could see everything I did. Every message I sent, everywhere I went. I felt like I was in a prison without walls." - Participant 23
+
+--- Page 5 ---
+
+Mechanism 2: Isolation
+
+Technology facilitates isolation in multiple ways:
+
+a) Monitoring Communications
+Survivors report modifying their communication to avoid triggering abuse:
+- Self-censoring messages and calls
+- Avoiding contact with support networks
+- Feeling unsafe reaching out for help
+
+"I stopped calling my sister because I knew he would read the texts. Then I stopped calling anyone." - Participant 8
+
+b) Controlling Online Presence
+Perpetrators may:
+- Demand access to social media accounts
+- Require approval for online friendships
+- Monitor all online activity
+
+c) Impersonation and Reputation Damage
+Using victim's accounts to:
+- Send harmful messages to contacts
+- Post content that damages relationships
+- Create conflicts with support networks
+
+Quantitative Data:
+In our review, 78% of studies reported technology-facilitated isolation as a common tactic.
+
+--- Page 6 ---
+
+Mechanism 3: Harassment
+
+Technology enables persistent harassment:
+
+a) Multi-Platform Contact
+When blocked on one platform, perpetrators create new accounts or use alternative platforms.
+
+"I blocked him on everything. He made new accounts. He used apps I didn't even know existed. There was no escape." - Participant 31
+
+b) Threats and Intimidation
+Digital channels used to deliver:
+- Direct threats of harm
+- Threats to share intimate images
+- Threats to harm children or family members
+
+c) Flooding
+Overwhelming victims with:
+- Constant messages (hundreds per day)
+- Repeated calls
+- Voicemails
+- Emails
+
+Interview Data:
+Average messages received by highly harassed participants: 247/day
+Range: 50-500 messages daily during peak harassment periods
+
+--- Page 7 ---
+
+Mechanism 4: Psychological Abuse
+
+Technology amplifies psychological abuse tactics:
+
+a) Gaslighting
+Using technology to:
+- Make subtle changes to devices/accounts
+- Move or hide digital items
+- Send messages then delete them
+- Create doubt about perception
+
+"He would change things on my phone - settings, messages - then tell me I was crazy when I noticed. I thought I was losing my mind." - Participant 15
+
+b) Degradation
+Sending abusive messages, images, or content:
+- Constant criticism via text
+- Derogatory names
+- Undermining self-worth
+
+c) Omniscience Display
+Revealing surveilled information to demonstrate power:
+- Commenting on private conversations
+- Knowing about plans not shared
+- Creating atmosphere of total control
+
+"He would casually mention things from my private conversations. The message was clear - he knew everything." - Participant 42
+
+--- Page 8 ---
+
+Mechanism 5: Financial Control
+
+Technology enables sophisticated financial abuse:
+
+a) Account Monitoring
+Using online banking to:
+- Track all spending
+- Question purchases
+- Control account access
+
+b) Digital Financial Abuse
+- Unauthorised transfers
+- Opening accounts in victim's name
+- Damaging credit rating
+- Cryptocurrency to hide assets
+
+c) Employment Interference
+- Monitoring work communications
+- Harassment at digital workplace
+- Sabotaging remote work
+
+Interview Data:
+68% of participants reported some form of technology-enabled financial abuse.
+
+"He had alerts set up on our accounts. If I spent $20 anywhere, he knew immediately." - Participant 27
+
+--- Page 9 ---
+
+Mechanism 6: Post-Separation Abuse
+
+Technology is particularly significant in post-separation contexts:
+
+a) Continued Surveillance
+Surveillance often continues after separation through:
+- Previously installed stalkerware
+- Compromised accounts
+- Tracking children's devices
+- Smart home access
+
+b) Escalation Risk
+Technology enables rapid escalation:
+- Immediate knowledge of separation
+- Ability to locate victim
+- Quick access for physical harm
+
+c) Court and System Abuse
+Technology used to:
+- Document and manipulate evidence
+- Monitor victim's legal strategy
+- Harass during proceedings
+
+Critical Finding:
+67% of participants reported that technology-facilitated abuse intensified after separation.
+
+"I thought leaving would end it. Instead, he used every piece of technology to find me, follow me, and torment me." - Participant 19
+
+--- Page 10 ---
+
+CONCEPTUAL FRAMEWORK
+
+Based on our findings, we propose an integrated framework for understanding technology-facilitated coercive control (TFCC).
+
+The TFCC Framework
+
+Layer 1: Foundation - Coercive Control Dynamic
+At its core, TFCC operates within the traditional coercive control framework. Technology is not a separate form of abuse but a means of implementing control tactics.
+
+Layer 2: Technological Mechanisms
+Six mechanisms identified:
+1. Surveillance
+2. Isolation
+3. Harassment
+4. Psychological abuse
+5. Financial control
+6. Post-separation abuse
+
+Layer 3: Technology Affordances
+Specific technological features that enable abuse:
+- Connectivity (always reachable)
+- Invisibility (surveillance without detection)
+- Persistence (data remains)
+- Automation (alerts, tracking)
+- Amplification (multi-platform, constant)
+
+Layer 4: Contextual Factors
+Moderating factors:
+- Technical knowledge asymmetry
+- Economic access to technology
+- Platform policies and enforcement
+- Legal frameworks
+- Service sector capacity
+
+--- Page 11 ---
+
+IMPLICATIONS FOR PRACTICE
+
+Service Sector
+
+1. Technology Safety Assessment
+All DV services should incorporate technology safety into intake and safety planning:
+- Device and account audit
+- Technology safety plan
+- Secure communication options
+
+2. Specialist Capacity
+Services need access to technology specialists who can:
+- Identify surveillance software
+- Secure compromised accounts
+- Advise on digital evidence
+
+3. Staff Training
+All staff should receive training on:
+- Common TFCC tactics
+- Technology safety basics
+- Referral pathways for specialist support
+
+Legal System
+
+1. Evidence Considerations
+Courts should be equipped to:
+- Understand digital evidence
+- Recognise TFCC patterns
+- Assess technology-related risk
+
+2. Protective Orders
+Orders should address technology-specific behaviours:
+- Surveillance prohibition
+- Account access restrictions
+- Device tracking prohibitions
+
+3. Expert Evidence
+Provisions for technology expert evidence in DV matters.
+
+--- Page 12 ---
+
+IMPLICATIONS FOR TECHNOLOGY SECTOR
+
+Platform Responsibility
+
+Technology companies have a role to play:
+
+1. Design for Safety
+Build safety features into products:
+- Stalkerware detection
+- Account takeover alerts
+- Privacy-by-default settings
+
+2. Policy Enforcement
+Stronger enforcement against:
+- Stalkerware distribution
+- Impersonation and harassment
+- Terms of service violations
+
+3. Victim Support
+Dedicated support pathways for DV victims:
+- Priority response
+- Account recovery assistance
+- Evidence preservation
+
+Industry Collaboration
+
+1. Information Sharing
+Share threat intelligence on TFCC tactics
+
+2. Standard Development
+Develop industry standards for:
+- Stalkerware definition and detection
+- Account security requirements
+- Privacy protections
+
+3. Partnership with DV Sector
+Ongoing collaboration with domestic violence organisations
+
+--- Page 13 ---
+
+LIMITATIONS AND FUTURE RESEARCH
+
+Limitations
+
+1. Sample Characteristics
+Literature and interview samples may not represent full diversity of TFCC experiences:
+- Limited research on specific populations
+- Urban bias in many studies
+- English language limitation
+
+2. Rapidly Evolving Technology
+Technology changes faster than research can document:
+- New platforms and devices
+- Evolving surveillance capabilities
+- AI and emerging technologies
+
+3. Under-Reporting
+TFCC may be significantly under-reported:
+- Not recognised as abuse
+- Difficulty proving
+- Fear of consequences
+
+Future Research Directions
+
+1. Longitudinal studies of TFCC patterns
+2. Intervention effectiveness research
+3. Population-specific studies
+4. Technology industry responses
+5. Legal system effectiveness
+6. AI and emerging technology implications
+
+--- Page 14 ---
+
+CONCLUSION
+
+Technology has fundamentally transformed the landscape of intimate partner violence. Perpetrators now have access to sophisticated surveillance tools, multiple harassment channels, and new means of control that were unimaginable a generation ago.
+
+Our framework positions technology-facilitated coercive control as an extension and amplification of traditional coercive control dynamics. Technology does not create new forms of abuse but rather provides new mechanisms for implementing established patterns of domination and control.
+
+Responses must be multi-faceted:
+- The service sector needs technology safety capacity
+- Legal systems must understand and address TFCC
+- Technology companies must design for safety
+- Policy frameworks must keep pace with technological change
+
+Most importantly, the voices of survivors must remain central. As one participant stated:
+
+"Technology should make our lives easier, not trap us. We need everyone - services, police, tech companies, government - working together to make that true."
+
+The challenge is significant, but so too is the opportunity to make meaningful change.
+
+--- References ---
+
+[70+ academic references would be listed here]
+
+--- Appendix A: Interview Guide ---
+--- Appendix B: Coding Framework ---
+--- Appendix C: Supplementary Tables ---

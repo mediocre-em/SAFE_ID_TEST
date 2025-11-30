@@ -1,0 +1,262 @@
+DIGITAL SURVEILLANCE IN DOMESTIC ABUSE:
+A TECHNICAL ANALYSIS OF CONSUMER SPYWARE
+
+Report prepared by: Australian Cybersecurity Research Centre
+Date: March 2023
+Classification: Public
+
+EXECUTIVE SUMMARY
+
+This report presents technical analysis of 12 commercially available "stalkerware" applications marketed for partner or family monitoring. The research examined installation methods, capabilities, detection difficulty, and implications for domestic violence survivors.
+
+Key Findings:
+- All 12 applications could be installed in under 5 minutes with physical device access
+- 10 of 12 applications were effectively invisible to average users
+- 8 applications could evade standard antivirus detection
+- All applications transmitted data without the device owner's knowledge
+
+SECTION 1: METHODOLOGY
+
+Research Approach
+We examined 12 stalkerware applications across Android and iOS platforms. Applications were selected based on market presence, advertising targeting domestic contexts, and technical capabilities.
+
+Testing involved:
+1. Installation and configuration
+2. Feature testing
+3. Detection analysis using common security tools
+4. Data transmission analysis
+5. Removal difficulty assessment
+
+Ethical Considerations
+All testing was conducted on devices owned by the research team with appropriate consent. No real surveillance was conducted.
+
+SECTION 2: APPLICATION CAPABILITIES
+
+2.1 Location Tracking
+
+All 12 applications provided real-time GPS location tracking.
+
+Technical Implementation:
+- Continuous background location polling (every 15-60 seconds)
+- Historical location logging
+- Geofencing alerts (notification when target enters/leaves defined areas)
+- Battery optimisation bypasses to prevent tracking gaps
+
+Accuracy ranged from 5-50 metres depending on conditions. All apps tracked location even when device was in airplane mode (using cached data).
+
+2.2 Communications Monitoring
+
+All applications captured text communications:
+
+SMS Messages: Complete capture including deleted messages (10/12 apps)
+Messaging Apps: WhatsApp (12/12), Facebook Messenger (11/12), Signal (8/12)
+Email: Gmail (11/12), native email apps (12/12)
+
+Technical methods included:
+- Accessibility service abuse (Android)
+- Notification capture
+- Screen recording/capture
+- Keylogging
+
+2.3 Call Monitoring
+
+Call Recording: 11/12 applications
+Call Logs: 12/12 applications
+Contact Information: 12/12 applications
+
+Technical implementation varied by platform:
+- Android: Direct call recording via accessibility services
+- iOS: Limited to call logs (recording requires additional hardware)
+
+2.4 Media Access
+
+Photo Gallery: 12/12 applications
+Videos: 11/12 applications
+Newly Captured Media: 12/12 applications
+
+6 applications included remote camera activation (photos only)
+4 applications included remote microphone activation
+
+2.5 Social Media
+
+All applications monitored major social media platforms:
+- Facebook
+- Instagram
+- TikTok
+- Snapchat
+- Twitter/X
+- LinkedIn
+
+Methods included screen capture, notification monitoring, and in some cases direct API access.
+
+2.6 Browsing History
+
+All applications captured web browsing activity:
+- URLs visited
+- Search queries
+- Bookmarks
+- Saved passwords (4/12 applications)
+
+SECTION 3: INSTALLATION ANALYSIS
+
+3.1 Android Installation
+
+Android installation typically required:
+1. Physical access to unlocked device
+2. Enabling "Unknown Sources" in security settings
+3. Installing APK file (downloaded from stalkerware website)
+4. Granting extensive permissions
+5. Enabling accessibility services
+6. Hiding the application icon
+
+Average installation time: 3 minutes
+
+8/12 applications provided detailed guides including:
+- Scripts to disguise installation as system update
+- Methods to prevent installation notifications
+- Techniques to grant permissions without visible prompts
+
+3.2 iOS Installation
+
+iOS installation was more complex but still achievable:
+
+Method 1 - iCloud Backup:
+- Access target's iCloud credentials
+- Install monitoring software on stalker's device
+- All data syncs automatically
+- No physical access required after initial credential theft
+
+Method 2 - MDM Profile:
+- Physical device access required
+- Install Mobile Device Management profile
+- Enables remote monitoring and control
+- Some certificate warnings may appear
+
+Method 3 - Jailbreak Required:
+- More comprehensive monitoring
+- Requires extended physical access
+- May be detected more easily
+
+SECTION 4: DETECTION ANALYSIS
+
+4.1 Visibility to Users
+
+Of 12 applications tested:
+- 10 were completely hidden from standard device views
+- 2 could be discovered in app lists with specific knowledge
+
+Hidden applications did not appear in:
+- Home screen
+- App drawer
+- Settings > Apps (Android)
+- Settings > General > iPhone Storage (iOS)
+
+4.2 Antivirus Detection
+
+Testing against major mobile security applications:
+
+Initial Detection Rate:
+- Norton Mobile Security: 3/12 detected
+- McAfee Mobile Security: 4/12 detected
+- Kaspersky Mobile: 7/12 detected
+- Avast Mobile Security: 4/12 detected
+- Lookout: 5/12 detected
+
+After database updates (with samples submitted):
+- Detection improved to 8-11/12 across applications
+
+4.3 Specialist Tools
+
+Coalition Against Stalkerware tools:
+- TinyCheck: 11/12 detected via network analysis
+- Stalkerware Detection App: 9/12 detected
+
+SECTION 5: DATA TRANSMISSION
+
+5.1 Data Exfiltration Methods
+
+Applications transmitted captured data via:
+- HTTPS to cloud servers: 12/12
+- Encrypted channels to prevent inspection: 10/12
+- Periodic batch uploads: 8/12
+- Real-time streaming: 4/12
+
+5.2 Server Infrastructure
+
+Analysis revealed servers in:
+- United States: 5 applications
+- Netherlands: 3 applications
+- Russia: 2 applications
+- Israel: 1 application
+- Unknown (CloudFlare proxied): 1 application
+
+Most servers were commercial cloud hosting (AWS, Google Cloud, DigitalOcean).
+
+SECTION 6: IMPLICATIONS FOR DOMESTIC VIOLENCE
+
+6.1 The Surveillance Trap
+
+Our analysis confirms that stalkerware creates an almost perfect surveillance trap:
+
+1. Installation is rapid and requires minimal technical skill
+2. Operation is invisible to average users
+3. Detection requires specialist knowledge or tools
+4. Capabilities enable comprehensive monitoring
+5. Abusers can track attempts to seek help
+
+6.2 Safety Planning Challenges
+
+For domestic violence survivors:
+- Device may be compromised for extended periods before detection
+- Standard security advice may be insufficient
+- Removal may alert abuser to survivor's awareness
+- Replacement devices may be re-compromised
+
+SECTION 7: RECOMMENDATIONS
+
+7.1 For Platform Providers (Apple/Google)
+
+1. Implement mandatory notification when accessibility services are granted
+2. Prevent app icon hiding without system prompt
+3. Block known stalkerware signatures from installation
+4. Periodic audit of installed applications with admin privileges
+5. Prominent display of all applications with extensive permissions
+
+7.2 For Security Vendors
+
+1. Prioritise stalkerware detection
+2. Partner with DV organisations for threat intelligence
+3. Include stalkerware-specific scanning modes
+4. Provide safety-focused removal guidance
+
+7.3 For Policy Makers
+
+1. Classify stalkerware distribution as illegal
+2. Require warrant for sale of monitoring software
+3. Fund specialist tech safety services
+4. Mandate platform accountability
+
+7.4 For DV Services
+
+1. Assume devices may be compromised
+2. Provide secure communication alternatives
+3. Train staff on tech safety
+4. Partner with technical specialists
+
+APPENDIX A: Applications Tested
+
+[Application names redacted to avoid promotion]
+
+1. Android application marketed for "spouse monitoring"
+2. Cross-platform application marketed for "family safety"
+3. Android application from Eastern European developer
+4. iOS/iCloud-based monitoring service
+5-12. [Similar descriptions]
+
+APPENDIX B: Technical Indicators of Compromise
+
+Available separately to DV services and law enforcement on request.
+
+---
+
+This research was funded by a grant from the Australian Government Department of Home Affairs.

@@ -1,0 +1,36 @@
+{
+  "version": "1.0.0",
+  "description": "Initial prompt versions for SAFE eval harness",
+  "updated_at": "2025-11-30T00:00:00Z",
+  "prompts": {
+    "signal_extraction": {
+      "version": "1.0.0",
+      "description": "Extract signals from event units",
+      "file": "signal_extraction.txt"
+    },
+    "silo_classification": {
+      "version": "1.0.0",
+      "description": "Classify signals into Q1-Q6 silos",
+      "file": "silo_classification.txt"
+    },
+    "ttp_mapping": {
+      "version": "1.0.0",
+      "description": "Map signals to TTPs",
+      "file": "ttp_mapping.txt"
+    },
+    "unitisation": {
+      "version": "1.0.0",
+      "description": "Split documents into event units",
+      "file": "unitisation.txt"
+    }
+  },
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2025-11-30",
+      "changes": [
+        "Initial version for Phase 9 eval harness"
+      ]
+    }
+  ]
+}

@@ -68,6 +68,8 @@ async def search_signals(
     harm_domain: Optional[str] = Query(None, description="Filter by harm domain (physical, psychological, financial, etc.)"),
     ttp_code: Optional[str] = Query(None, description="Filter by TTP code (e.g., PHYS.STRANGULATION)"),
     silo_code: Optional[str] = Query(None, description="Filter by silo code (Q1-Q6)"),
+    topic: Optional[str] = Query(None, description="Filter by topic code (e.g., NFS, COERCIVE_CONTROL, POST_SEP_ABUSE)"),
+    enabling_system: Optional[str] = Query(None, description="Filter by enabling system code (e.g., GPS_TRACKING, SMART_HOME)"),
     status: Optional[str] = Query(None, description="Filter by signal status"),
     doc_id: Optional[int] = Query(None, description="Filter by source document ID"),
     actor_role: Optional[str] = Query(None, description="Filter by actor role (perpetrator, target, bystander, system)"),
@@ -82,13 +84,14 @@ async def search_signals(
 
     Supports:
     - Full-text search on signal content
-    - Filtering by harm domain, TTP, silo, status, document
+    - Filtering by harm domain, TTP, silo, topic, enabling system, status, document
     - Pagination
     - Faceted counts
 
     Example queries:
     - /search/signals?q=strangulation&harm_domain=physical
     - /search/signals?ttp_code=PHYS.STRANGULATION&silo_code=Q4
+    - /search/signals?topic=NFS&enabling_system=GPS_TRACKING
     - /search/signals?doc_id=4&status=operational
     """
     try:
@@ -205,6 +208,32 @@ async def search_signals(
                 if silo_code and silo_code not in silo_codes:
                     continue
 
+                # Get topic codes for this signal (Phase 11)
+                cursor.execute("""
+                    SELECT t.code
+                    FROM signal_topics st
+                    JOIN topics t ON st.topic_id = t.topic_id
+                    WHERE st.signal_id = %s
+                """, (signal_id,))
+                topic_codes = [r['code'] for r in cursor.fetchall()]
+
+                # Apply topic filter
+                if topic and topic not in topic_codes:
+                    continue
+
+                # Get enabling system codes for this signal (Phase 11)
+                cursor.execute("""
+                    SELECT sys.code
+                    FROM signal_systems ss
+                    JOIN systems sys ON ss.system_id = sys.system_id
+                    WHERE ss.signal_id = %s
+                """, (signal_id,))
+                system_codes = [r['code'] for r in cursor.fetchall()]
+
+                # Apply enabling_system filter
+                if enabling_system and enabling_system not in system_codes:
+                    continue
+
                 # Build result
                 content = row.get('original_content', '')
                 snippet = content[:200] + '...' if len(content) > 200 else content
@@ -217,6 +246,8 @@ async def search_signals(
                     'harm_domains': harm_domains,
                     'ttp_codes': ttp_codes,
                     'silo_codes': silo_codes,
+                    'topic_codes': topic_codes,          # Phase 11 topics
+                    'system_codes': system_codes,        # Phase 11 enabling systems
                     'ingested_at': row['ingested_at'].isoformat() + 'Z' if row.get('ingested_at') else None,
                     'doc_id': row.get('doc_id'),
                 })
@@ -273,12 +304,38 @@ async def search_signals(
             """, (tenant_id,))
             facets['ttp_categories'] = {r['harm_category']: r['count'] for r in cursor.fetchall()}
 
+            # Phase 11: Topic facets
+            cursor.execute("""
+                SELECT t.code, t.name, COUNT(DISTINCT st.signal_id) as count
+                FROM signal_topics st
+                JOIN topics t ON st.topic_id = t.topic_id
+                JOIN signals s ON st.signal_id = s.id
+                WHERE s.tenant_id = %s
+                GROUP BY t.topic_id, t.code, t.name
+                ORDER BY count DESC
+            """, (tenant_id,))
+            facets['topics'] = {r['code']: {'name': r['name'], 'count': r['count']} for r in cursor.fetchall()}
+
+            # Phase 11: Enabling systems facets
+            cursor.execute("""
+                SELECT sys.code, sys.name, sys.category, COUNT(DISTINCT ss.signal_id) as count
+                FROM signal_systems ss
+                JOIN systems sys ON ss.system_id = sys.system_id
+                JOIN signals s ON ss.signal_id = s.id
+                WHERE s.tenant_id = %s
+                GROUP BY sys.system_id, sys.code, sys.name, sys.category
+                ORDER BY count DESC
+            """, (tenant_id,))
+            facets['enabling_systems'] = {r['code']: {'name': r['name'], 'category': r['category'], 'count': r['count']} for r in cursor.fetchall()}
+
         return {
             'query': q,
             'filters': {
                 'harm_domain': harm_domain,
                 'ttp_code': ttp_code,
                 'silo_code': silo_code,
+                'topic': topic,                 # Phase 11 topic filter
+                'enabling_system': enabling_system,  # Phase 11 system filter
                 'status': status,
                 'doc_id': doc_id,
                 'actor_role': actor_role,

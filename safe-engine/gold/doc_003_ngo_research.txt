@@ -1,0 +1,76 @@
+DOMESTIC VIOLENCE RESOURCE CENTRE VICTORIA
+Research Report: Technology-Facilitated Abuse in Intimate Partner Violence
+Publication Date: September 2023
+
+EXECUTIVE SUMMARY
+
+This research examines the prevalence and patterns of technology-facilitated abuse (TFA) among 847 women accessing domestic violence services in Victoria during 2022-2023.
+
+KEY FINDINGS
+
+1. PREVALENCE OF TECHNOLOGY ABUSE
+
+Of the 847 participants, 89% (n=754) reported experiencing at least one form of technology-facilitated abuse. The most common forms were:
+- Monitoring of phone/text messages (78%)
+- GPS tracking without consent (62%)
+- Harassment via social media (71%)
+- Access to accounts without permission (54%)
+- Threats distributed via technology (49%)
+
+2. DEVICE AND ACCOUNT MONITORING
+
+Participants reported that perpetrators installed tracking applications on their phones without their knowledge. One participant stated: "He put something on my phone that let him see everything - my texts, my emails, even listen to my calls. I only found out when a friend showed me how to check."
+
+Another woman reported: "He knew exactly where I was at all times. Even when I moved to the refuge, he showed up the next day. We found the tracker hidden under the car."
+
+Smart home devices were weaponised in 34% of cases. Participants described perpetrators remotely controlling thermostats, lights, and door locks to create fear and demonstrate ongoing control post-separation.
+
+3. FINANCIAL CONTROL VIA TECHNOLOGY
+
+Financial abuse was facilitated by technology in 67% of cases. Common tactics included:
+- Monitoring online banking and blocking access to accounts
+- Using joint accounts to track location through purchase history
+- Sabotaging employment by sending harassing messages to workplace
+- Preventing access to financial literacy apps or budgeting tools
+
+A service provider observed: "We see perpetrators who transfer all the money out of joint accounts remotely, leaving women with nothing. One client's partner had set up alerts on every transaction, so he would call her within minutes demanding to know what she bought."
+
+4. POST-SEPARATION ABUSE ESCALATION
+
+Technology-facilitated abuse typically escalated post-separation. 82% of participants reported increased digital harassment after leaving the relationship. Tactics included:
+- Creating fake social media profiles to monitor victims
+- Using children's devices to maintain surveillance
+- Hacking email accounts to intercept communications with lawyers and services
+- Sending hundreds of texts and calls daily
+
+One survivor stated: "After I left, he sent me 200 messages a day. Some threatening, some pretending nothing was wrong, some begging. I couldn't block him because we had kids and I needed to communicate about them."
+
+5. SYSTEMS ABUSE AND INSTITUTIONAL BETRAYAL
+
+Perpetrators used technology to engage with formal systems:
+- Filing false reports online to police and child protection
+- Using court systems to continue abuse through vexatious applications
+- Creating elaborate online documentation to undermine custody claims
+- Recording interactions without consent for use in proceedings
+
+One practitioner noted: "The family court system has become another tool of abuse. We see perpetrators who file application after application, forcing women to respond each time, depleting their resources."
+
+6. BARRIERS TO HELP-SEEKING
+
+Technology fears created barriers to accessing support:
+- Fear of being monitored when seeking help online
+- Inability to make private phone calls
+- Distrust of digital safety information
+- Limited digital literacy to identify and remove surveillance tools
+
+RECOMMENDATIONS
+
+1. Fund specialist technology safety services
+2. Train frontline workers in digital safety assessment
+3. Develop resources for identifying covert surveillance
+4. Reform legal frameworks to address technology-facilitated abuse
+5. Increase collaboration between domestic violence and technology sectors
+
+METHODOLOGY
+
+Semi-structured interviews with 847 women accessing Victorian domestic violence services between January 2022 and June 2023. Data collected with informed consent and strict ethical protocols.

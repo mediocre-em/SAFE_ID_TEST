@@ -1,0 +1,98 @@
+{
+  "doc_id": "gold_005",
+  "doc_type": "media_article",
+  "description": "News article about technology-facilitated abuse including IoT devices, tracking, and spyware",
+  "expected_signals": [
+    {
+      "signal_id": "gold_005_sig_01",
+      "behaviour_text": "smart home has become a tool for surveillance and control",
+      "harm_domains": ["technological", "psychological"],
+      "expected_silos": ["Q1", "Q4"],
+      "expected_ttps": ["TECH.IOT", "CC.MONITOR"]
+    },
+    {
+      "signal_id": "gold_005_sig_02",
+      "behaviour_text": "He would lock me out of the house remotely. He'd change the temperature to freezing in the middle of the night. He turned the lights on and off to wake me up",
+      "harm_domains": ["technological", "psychological"],
+      "expected_silos": ["Q3", "Q4"],
+      "expected_ttps": ["TECH.IOT", "TECH.CONTROL", "CC.DEPRIVE"]
+    },
+    {
+      "signal_id": "gold_005_sig_03",
+      "behaviour_text": "Smart locks present particular risks as perpetrators can grant themselves access at will, monitor when victims come and go, and lock victims out",
+      "harm_domains": ["technological", "psychological"],
+      "expected_silos": ["Q1", "Q4"],
+      "expected_ttps": ["TECH.IOT", "TECH.ACCESS", "CC.MONITOR"]
+    },
+    {
+      "signal_id": "gold_005_sig_04",
+      "behaviour_text": "AirTags and similar Bluetooth trackers can be hidden in bags, cars, or children's belongings to track victims' movements",
+      "harm_domains": ["technological", "psychological"],
+      "expected_silos": ["Q1", "Q4"],
+      "expected_ttps": ["TECH.TRACK", "STALK.GPS"]
+    },
+    {
+      "signal_id": "gold_005_sig_05",
+      "behaviour_text": "a woman found three separate trackers: one in her handbag, one in her car, and one sewn into the lining of her daughter's school bag",
+      "harm_domains": ["technological", "psychological"],
+      "expected_silos": ["Q3", "Q4"],
+      "expected_ttps": ["TECH.TRACK", "STALK.GPS", "CHILD.WEAPON"]
+    },
+    {
+      "signal_id": "gold_005_sig_06",
+      "behaviour_text": "stalkerware applications that can be installed on victims' phones to monitor calls, texts, emails, and location data in real time",
+      "harm_domains": ["technological", "psychological"],
+      "expected_silos": ["Q1", "Q4"],
+      "expected_ttps": ["TECH.SPYWARE", "TECH.MONITOR"]
+    },
+    {
+      "signal_id": "gold_005_sig_07",
+      "behaviour_text": "He installed something on my phone during our relationship. For months after I left, he knew everything. He would reference things I'd said in private conversations",
+      "harm_domains": ["technological", "psychological"],
+      "expected_silos": ["Q3", "Q4"],
+      "expected_ttps": ["TECH.SPYWARE", "TECH.MONITOR"]
+    },
+    {
+      "signal_id": "gold_005_sig_08",
+      "behaviour_text": "He knew when I was talking to a lawyer",
+      "harm_domains": ["technological", "legal"],
+      "expected_silos": ["Q3", "Q4"],
+      "expected_ttps": ["TECH.MONITOR", "LEGAL.SABOTAGE"]
+    },
+    {
+      "signal_id": "gold_005_sig_09",
+      "behaviour_text": "apps sold as employee monitoring or parental control software but their real purpose is domestic surveillance",
+      "harm_domains": ["technological"],
+      "expected_silos": ["Q1", "Q4"],
+      "expected_ttps": ["TECH.SPYWARE", "TECH.DECEPTIVE"]
+    },
+    {
+      "signal_id": "gold_005_sig_10",
+      "behaviour_text": "partner can see their location through a shared Google account or Find My iPhone",
+      "harm_domains": ["technological"],
+      "expected_silos": ["Q1", "Q4"],
+      "expected_ttps": ["TECH.TRACK", "TECH.ACCESS"]
+    },
+    {
+      "signal_id": "gold_005_sig_11",
+      "behaviour_text": "perpetrators have used shared photo storage to access intimate images, then threatened to distribute them",
+      "harm_domains": ["technological", "psychological", "sexual"],
+      "expected_silos": ["Q1", "Q4"],
+      "expected_ttps": ["TECH.IBSA", "THREAT.EXPOSE"]
+    },
+    {
+      "signal_id": "gold_005_sig_12",
+      "behaviour_text": "perpetrators gift children tablets or phones specifically so they can maintain surveillance post-separation. The device becomes a listening device",
+      "harm_domains": ["technological", "psychological"],
+      "expected_silos": ["Q1", "Q4"],
+      "expected_ttps": ["CHILD.WEAPON", "TECH.SURVEILLANCE"]
+    }
+  ],
+  "thresholds": {
+    "signal_precision_min": 0.75,
+    "signal_recall_min": 0.75,
+    "q3_accuracy_min": 0.70,
+    "q4_accuracy_min": 0.70,
+    "ttp_precision_min": 0.80
+  }
+}

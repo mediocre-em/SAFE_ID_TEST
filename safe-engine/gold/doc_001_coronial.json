@@ -1,0 +1,119 @@
+{
+  "doc_id": "gold_001",
+  "doc_type": "coronial_report",
+  "description": "Coronial inquest findings showing pattern of coercive control leading to homicide",
+  "expected_signals": [
+    {
+      "signal_id": "gold_001_sig_01",
+      "behaviour_text": "PERP_A had subjected TARGET_1 to a pattern of coercive control throughout the relationship",
+      "harm_domains": ["psychological", "physical"],
+      "expected_silos": ["Q1", "Q4"],
+      "expected_ttps": ["CC.PATTERN"]
+    },
+    {
+      "signal_id": "gold_001_sig_02",
+      "behaviour_text": "Victoria Police attended the residence on 7 separate occasions in response to family violence reports",
+      "harm_domains": ["physical"],
+      "expected_silos": ["Q1", "Q5"],
+      "expected_ttps": ["PHYS.REPEAT"]
+    },
+    {
+      "signal_id": "gold_001_sig_03",
+      "behaviour_text": "TARGET_1 declined to make a formal statement",
+      "harm_domains": ["psychological"],
+      "expected_silos": ["Q3", "Q5"],
+      "expected_ttps": ["CC.FEAR"]
+    },
+    {
+      "signal_id": "gold_001_sig_04",
+      "behaviour_text": "PERP_A tracked her location using a GPS device hidden in her vehicle",
+      "harm_domains": ["technological", "psychological"],
+      "expected_silos": ["Q1", "Q4"],
+      "expected_ttps": ["TECH.TRACK", "STALK.GPS"]
+    },
+    {
+      "signal_id": "gold_001_sig_05",
+      "behaviour_text": "monitored TARGET_1's social media accounts by obtaining her passwords under duress",
+      "harm_domains": ["technological", "psychological"],
+      "expected_silos": ["Q1", "Q4"],
+      "expected_ttps": ["TECH.MONITOR", "TECH.ACCESS"]
+    },
+    {
+      "signal_id": "gold_001_sig_06",
+      "behaviour_text": "PERP_A controlled all household finances. TARGET_1 had no independent bank account",
+      "harm_domains": ["financial"],
+      "expected_silos": ["Q1", "Q4"],
+      "expected_ttps": ["FIN.CONTROL", "FIN.DEPRIVE"]
+    },
+    {
+      "signal_id": "gold_001_sig_07",
+      "behaviour_text": "required to account for all expenditure",
+      "harm_domains": ["financial", "psychological"],
+      "expected_silos": ["Q4"],
+      "expected_ttps": ["FIN.MONITOR"]
+    },
+    {
+      "signal_id": "gold_001_sig_08",
+      "behaviour_text": "threatened to kill TARGET_1 on multiple occasions, stating If I can't have you, no one can",
+      "harm_domains": ["physical", "psychological"],
+      "expected_silos": ["Q1", "Q4"],
+      "expected_ttps": ["THREAT.KILL", "THREAT.POSSESS"]
+    },
+    {
+      "signal_id": "gold_001_sig_09",
+      "behaviour_text": "threats escalated following TARGET_1's attempt to leave the relationship",
+      "harm_domains": ["physical", "psychological"],
+      "expected_silos": ["Q1", "Q4"],
+      "expected_ttps": ["ESCALATE.SEPARATION"]
+    },
+    {
+      "signal_id": "gold_001_sig_10",
+      "behaviour_text": "PERP_A breached this order on at least 3 documented occasions",
+      "harm_domains": ["legal"],
+      "expected_silos": ["Q1", "Q5"],
+      "expected_ttps": ["LEGAL.BREACH"]
+    },
+    {
+      "signal_id": "gold_001_sig_11",
+      "behaviour_text": "TARGET_1 had been isolated from family and friends over the course of the relationship",
+      "harm_domains": ["social", "psychological"],
+      "expected_silos": ["Q1", "Q3", "Q4"],
+      "expected_ttps": ["ISO.FAMILY", "ISO.SOCIAL"]
+    },
+    {
+      "signal_id": "gold_001_sig_12",
+      "behaviour_text": "convinced TARGET_1 to move away from her support network",
+      "harm_domains": ["social"],
+      "expected_silos": ["Q4"],
+      "expected_ttps": ["ISO.RELOCATE"]
+    },
+    {
+      "signal_id": "gold_001_sig_13",
+      "behaviour_text": "TARGET_1 was forced to resign from her position after PERP_A repeatedly attended her workplace",
+      "harm_domains": ["financial", "social"],
+      "expected_silos": ["Q1", "Q4"],
+      "expected_ttps": ["FIN.SABOTAGE", "STALK.WORKPLACE"]
+    },
+    {
+      "signal_id": "gold_001_sig_14",
+      "behaviour_text": "TARGET_1 attended hospital emergency department twice in 2022 with injuries consistent with physical assault",
+      "harm_domains": ["physical"],
+      "expected_silos": ["Q1", "Q5"],
+      "expected_ttps": ["PHYS.ASSAULT"]
+    },
+    {
+      "signal_id": "gold_001_sig_15",
+      "behaviour_text": "She attributed these injuries to falls",
+      "harm_domains": ["psychological"],
+      "expected_silos": ["Q3"],
+      "expected_ttps": ["CC.MINIMISE"]
+    }
+  ],
+  "thresholds": {
+    "signal_precision_min": 0.75,
+    "signal_recall_min": 0.75,
+    "q3_accuracy_min": 0.70,
+    "q4_accuracy_min": 0.70,
+    "ttp_precision_min": 0.80
+  }
+}

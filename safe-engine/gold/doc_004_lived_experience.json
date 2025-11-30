@@ -1,0 +1,154 @@
+{
+  "doc_id": "gold_004",
+  "doc_type": "lived_experience",
+  "description": "Survivor testimony to parliamentary inquiry documenting coercive control pattern",
+  "expected_signals": [
+    {
+      "signal_id": "gold_004_sig_01",
+      "behaviour_text": "he started questioning why I needed to see my friends so much. Gradually, I stopped seeing them",
+      "harm_domains": ["social", "psychological"],
+      "expected_silos": ["Q3", "Q4"],
+      "expected_ttps": ["ISO.FRIENDS", "CC.ISOLATE"]
+    },
+    {
+      "signal_id": "gold_004_sig_02",
+      "behaviour_text": "David convinced me she was jealous of our relationship",
+      "harm_domains": ["psychological", "social"],
+      "expected_silos": ["Q3", "Q4"],
+      "expected_ttps": ["ISO.UNDERMINE", "CC.MANIPULATE"]
+    },
+    {
+      "signal_id": "gold_004_sig_03",
+      "behaviour_text": "We moved three hours away from everyone I knew",
+      "harm_domains": ["social"],
+      "expected_silos": ["Q3", "Q4"],
+      "expected_ttps": ["ISO.RELOCATE"]
+    },
+    {
+      "signal_id": "gold_004_sig_04",
+      "behaviour_text": "My salary went into his account. He gave me a weekly allowance and I had to keep receipts for everything I bought",
+      "harm_domains": ["financial"],
+      "expected_silos": ["Q3", "Q4"],
+      "expected_ttps": ["FIN.CONTROL", "FIN.ALLOWANCE", "FIN.MONITOR"]
+    },
+    {
+      "signal_id": "gold_004_sig_05",
+      "behaviour_text": "I wasn't allowed to see our bank statements",
+      "harm_domains": ["financial"],
+      "expected_silos": ["Q3", "Q4"],
+      "expected_ttps": ["FIN.DEPRIVE", "FIN.HIDE"]
+    },
+    {
+      "signal_id": "gold_004_sig_06",
+      "behaviour_text": "he had gambled away over $100,000 while telling me we couldn't afford a holiday",
+      "harm_domains": ["financial"],
+      "expected_silos": ["Q3", "Q4"],
+      "expected_ttps": ["FIN.DISSIPATE", "FIN.DECEIVE"]
+    },
+    {
+      "signal_id": "gold_004_sig_07",
+      "behaviour_text": "He made me quit my job when I got pregnant",
+      "harm_domains": ["financial", "social"],
+      "expected_silos": ["Q3", "Q4"],
+      "expected_ttps": ["FIN.SABOTAGE", "CC.EMPLOYMENT"]
+    },
+    {
+      "signal_id": "gold_004_sig_08",
+      "behaviour_text": "He would grab my arm so hard it left bruises. He pushed me against the wall",
+      "harm_domains": ["physical"],
+      "expected_silos": ["Q3", "Q4"],
+      "expected_ttps": ["PHYS.ASSAULT"]
+    },
+    {
+      "signal_id": "gold_004_sig_09",
+      "behaviour_text": "Once he strangled me during an argument until I started seeing spots",
+      "harm_domains": ["physical"],
+      "expected_silos": ["Q3", "Q4"],
+      "expected_ttps": ["PHYS.STRANGULATION"]
+    },
+    {
+      "signal_id": "gold_004_sig_10",
+      "behaviour_text": "Look what you made me do",
+      "harm_domains": ["psychological"],
+      "expected_silos": ["Q3", "Q4"],
+      "expected_ttps": ["PSYCH.BLAME", "CC.MINIMISE"]
+    },
+    {
+      "signal_id": "gold_004_sig_11",
+      "behaviour_text": "he would tell them I was mentally unstable and take our daughter",
+      "harm_domains": ["psychological", "legal"],
+      "expected_silos": ["Q3", "Q4"],
+      "expected_ttps": ["THREAT.CUSTODY", "PSYCH.GASLIGHT"]
+    },
+    {
+      "signal_id": "gold_004_sig_12",
+      "behaviour_text": "I told them I fell down the stairs",
+      "harm_domains": ["psychological"],
+      "expected_silos": ["Q3"],
+      "expected_ttps": ["CC.MINIMISE", "CC.FEAR"]
+    },
+    {
+      "signal_id": "gold_004_sig_13",
+      "behaviour_text": "He had access to my phone, my email, my Facebook. I didn't have any passwords he didn't know",
+      "harm_domains": ["technological", "psychological"],
+      "expected_silos": ["Q3", "Q4"],
+      "expected_ttps": ["TECH.ACCESS", "TECH.MONITOR"]
+    },
+    {
+      "signal_id": "gold_004_sig_14",
+      "behaviour_text": "He checked the location on my phone constantly and would call if I was somewhere he didn't expect",
+      "harm_domains": ["technological", "psychological"],
+      "expected_silos": ["Q3", "Q4"],
+      "expected_ttps": ["TECH.TRACK", "CC.MONITOR"]
+    },
+    {
+      "signal_id": "gold_004_sig_15",
+      "behaviour_text": "He installed cameras in our house for security but really he watched me when he was at work",
+      "harm_domains": ["technological", "psychological"],
+      "expected_silos": ["Q3", "Q4"],
+      "expected_ttps": ["TECH.SURVEILLANCE", "CC.MONITOR"]
+    },
+    {
+      "signal_id": "gold_004_sig_16",
+      "behaviour_text": "he created fake dating profiles pretending to be me. He sent messages to my workplace saying I was stealing",
+      "harm_domains": ["technological", "social"],
+      "expected_silos": ["Q3", "Q4"],
+      "expected_ttps": ["TECH.IMPERSONATE", "FIN.SABOTAGE", "STALK.DIGITAL"]
+    },
+    {
+      "signal_id": "gold_004_sig_17",
+      "behaviour_text": "He tracked my car and showed up at places I went",
+      "harm_domains": ["technological", "psychological"],
+      "expected_silos": ["Q3", "Q4"],
+      "expected_ttps": ["STALK.GPS", "STALK.PHYSICAL"]
+    },
+    {
+      "signal_id": "gold_004_sig_18",
+      "behaviour_text": "He filed 23 applications over 18 months. Every time I thought it was over, there was another court date",
+      "harm_domains": ["legal", "financial"],
+      "expected_silos": ["Q3", "Q5"],
+      "expected_ttps": ["LEGAL.ABUSE", "SYS.LITIGATION"]
+    },
+    {
+      "signal_id": "gold_004_sig_19",
+      "behaviour_text": "I spent $80,000 on legal fees that I didn't have",
+      "harm_domains": ["financial", "legal"],
+      "expected_silos": ["Q3", "Q5"],
+      "expected_ttps": ["SYS.EXHAUST", "LEGAL.ABUSE"]
+    },
+    {
+      "signal_id": "gold_004_sig_20",
+      "behaviour_text": "Child protection investigated me twice based on reports he made. Both times they found nothing",
+      "harm_domains": ["legal", "psychological"],
+      "expected_silos": ["Q3", "Q5"],
+      "expected_ttps": ["SYS.FALSE_REPORT", "CHILD.WEAPON"]
+    }
+  ],
+  "thresholds": {
+    "signal_precision_min": 0.75,
+    "signal_recall_min": 0.75,
+    "q3_accuracy_min": 0.70,
+    "q4_accuracy_min": 0.70,
+    "ttp_precision_min": 0.80
+  }
+}

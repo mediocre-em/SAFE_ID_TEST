@@ -1,0 +1,123 @@
+STALKERWARE: THE HIDDEN APPS FUELLING DOMESTIC ABUSE
+
+Published: Guardian Australia
+Date: 8 August 2023
+Author: Investigative Technology Reporter
+
+A multi-billion dollar industry is enabling domestic abusers to track their partners' every move. We investigate the dark world of commercial spyware.
+
+---
+
+Emma discovered the app by accident. While troubleshooting a battery drain problem on her phone, a technician found software she hadn't installed. It was recording her calls, capturing her text messages, logging her location, and even activating her microphone without her knowledge.
+
+"Everything I had said, everything I had typed, everywhere I had been - he knew all of it," Emma says of her then-husband. "For months, I thought I was going crazy because he seemed to know things he shouldn't know."
+
+Emma is one of thousands of Australians who have been subjected to surveillance by stalkerware - commercial spyware marketed for monitoring family members but frequently used by domestic abusers.
+
+What is Stalkerware?
+
+Stalkerware refers to commercial surveillance software that allows one person to covertly monitor another's device. Unlike government-grade spyware, stalkerware is readily available online and requires minimal technical skill to install.
+
+These apps are typically marketed as "parental control" software or tools for monitoring employees. However, their features make them ideal for intimate partner surveillance:
+
+- Real-time GPS tracking
+- Access to text messages and call logs
+- Recording of phone calls
+- Keystroke logging (capturing everything typed)
+- Access to photos and videos
+- Remote activation of microphone and camera
+- Social media monitoring
+- Web browsing history
+
+The apps run invisibly in the background, with no icon visible on the device.
+
+A Growing Industry
+
+The stalkerware industry has grown significantly in recent years. Analysts estimate the global market is worth over $3 billion, with dozens of companies offering similar products.
+
+A survey of stalkerware websites reveals explicit marketing toward domestic abusers:
+
+"Wondering if your spouse is cheating? Find out the truth."
+"Keep track of your partner's location 24/7."
+"See their messages before they delete them."
+
+Some sites even provide guides on installing the software without the target's knowledge, including tips on accessing their device while they sleep.
+
+The Human Cost
+
+For survivors, stalkerware creates an impossible situation. The abuser knows everything - every conversation, every plan, every attempt to seek help.
+
+Sarah, a survivor from Melbourne, recalls her experience: "I tried to leave so many times, but he always knew. If I called a friend to ask for help, he knew. If I looked up refuge accommodation online, he knew. I couldn't figure out how, so I stayed."
+
+It wasn't until Sarah's phone was examined by a specialist tech safety service that the stalkerware was discovered.
+
+"That app was on my phone for two years," she says. "Two years of my life where I had no privacy at all."
+
+Detection and Removal
+
+Detecting stalkerware can be difficult. Signs that may indicate a device is compromised include:
+
+- Unusual battery drain
+- Increased data usage
+- Phone running hot
+- Strange behaviour (apps opening, settings changing)
+- Partner knowing information they shouldn't
+
+However, many stalkerware apps are sophisticated enough to avoid obvious detection.
+
+The Coalition Against Stalkerware, an international consortium including cybersecurity firms and DV organisations, has developed detection tools. Several antivirus apps now include stalkerware scanning features.
+
+However, experts caution that removing stalkerware without safety planning can be dangerous.
+
+"If the abuser suddenly loses access to surveillance, they may escalate," explains Dr. Tina Wong, a researcher at WESNET's Safety Net program. "Victims should always seek specialist advice before removing the software."
+
+Legal Gaps
+
+Despite the harm it causes, stalkerware occupies a legal grey zone in Australia.
+
+Installing surveillance software on someone's device without consent may violate:
+- Surveillance Devices Acts (in most states)
+- The Criminal Code (interception of communications)
+- Privacy Act
+
+However, prosecutions are rare. Many police are unfamiliar with the technology, and proving who installed the software can be challenging.
+
+Some jurisdictions have begun to act. In 2020, the United States Federal Trade Commission banned a stalkerware company for the first time. The European Union is considering regulations under GDPR.
+
+Australia has yet to take specific action against the stalkerware industry.
+
+What Needs to Change
+
+Experts call for a multi-pronged response:
+
+For Government:
+- Explicitly criminalise stalkerware installation
+- Resource police to investigate tech-facilitated abuse
+- Fund specialist tech safety services
+- Work internationally to regulate stalkerware companies
+
+For Apple and Google:
+- Remove stalkerware apps from app stores
+- Implement stronger detection in operating systems
+- Notify users when monitoring software is present
+- Make "hide app" features more secure
+
+For Employers:
+- Train workplace domestic violence contacts on tech safety
+- Provide resources for employees experiencing abuse
+- Consider device security in workplace safety planning
+
+Breaking Free
+
+For Emma, recovery involved replacing all her devices, changing all passwords, and working with a specialist domestic violence service.
+
+"I still check my phone sometimes," she admits. "Even years later, there's this fear that someone might be watching."
+
+She wants others to know they're not alone: "If something feels wrong, trust your instincts. Your partner shouldn't know things they shouldn't know. And there are people who can help."
+
+---
+
+Resources:
+- WESNET's Safety Net: www.techsafety.org.au
+- 1800 RESPECT: 1800 737 732
+- eSafety Commissioner: www.esafety.gov.au

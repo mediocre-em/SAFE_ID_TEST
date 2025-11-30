@@ -8,14 +8,24 @@ Model Context Protocol server that wraps Claude API calls for:
 - TTP mapping
 
 All model calls are logged with token usage for cost tracking.
+Includes timeout configuration and retry logic with exponential backoff.
 """
 import os
 import json
 import logging
+import time
 from typing import Dict, Any, Optional
 from datetime import datetime
 
 from anthropic import Anthropic
+import httpx
+
+from backend.utils.guardrails import (
+    DEFAULT_TIMEOUT,
+    MAX_RETRIES,
+    calculate_backoff,
+    is_retryable_error,
+)
 
 from .prompts import (
     UNITISE_PROMPT,
@@ -36,29 +46,50 @@ DEFAULT_MODEL = os.getenv("ANTHROPIC_MODEL", "claude-sonnet-4-20250514")
 class MCPServer:
     """MCP Server wrapping Claude API calls for SAFE intelligence processing."""
 
-    def __init__(self, api_key: Optional[str] = None, model: str = DEFAULT_MODEL):
+    def __init__(
+        self,
+        api_key: Optional[str] = None,
+        model: str = DEFAULT_MODEL,
+        timeout: int = DEFAULT_TIMEOUT,
+        max_retries: int = MAX_RETRIES
+    ):
         """
         Initialize MCP server.
 
         Args:
             api_key: Anthropic API key (defaults to ANTHROPIC_API_KEY env var)
             model: Model to use for inference
+            timeout: Request timeout in seconds
+            max_retries: Maximum retry attempts for transient failures
         """
         self.api_key = api_key or os.getenv("ANTHROPIC_API_KEY")
         if not self.api_key:
             logger.warning("No ANTHROPIC_API_KEY set - MCP calls will fail")
 
         self.model = model
-        self.client = Anthropic(api_key=self.api_key) if self.api_key else None
+        self.timeout = timeout
+        self.max_retries = max_retries
+
+        # Configure Anthropic client with timeout
+        if self.api_key:
+            self.client = Anthropic(
+                api_key=self.api_key,
+                timeout=httpx.Timeout(timeout, connect=30.0)
+            )
+        else:
+            self.client = None
 
         # Track usage
         self.total_input_tokens = 0
         self.total_output_tokens = 0
         self.call_count = 0
+        self.retry_count = 0
 
     def _call_model(self, prompt: str, max_tokens: int = 4096) -> Dict[str, Any]:
         """
         Make a model call and return parsed JSON response.
+
+        Includes retry logic with exponential backoff for transient failures.
 
         Args:
             prompt: Full prompt to send
@@ -71,55 +102,82 @@ class MCPServer:
             raise RuntimeError("No API key configured - cannot make model calls")
 
         start_time = datetime.utcnow()
+        last_error = None
+        attempts = 0
 
-        try:
-            response = self.client.messages.create(
-                model=self.model,
-                max_tokens=max_tokens,
-                messages=[{"role": "user", "content": prompt}]
-            )
-
-            # Track usage
-            self.total_input_tokens += response.usage.input_tokens
-            self.total_output_tokens += response.usage.output_tokens
-            self.call_count += 1
-
-            # Extract text content
-            content = response.content[0].text
-
-            # Try to parse as JSON
+        for attempt in range(self.max_retries + 1):
+            attempts = attempt + 1
             try:
-                # Handle markdown code blocks
-                if "```json" in content:
-                    content = content.split("```json")[1].split("```")[0]
-                elif "```" in content:
-                    content = content.split("```")[1].split("```")[0]
+                response = self.client.messages.create(
+                    model=self.model,
+                    max_tokens=max_tokens,
+                    messages=[{"role": "user", "content": prompt}]
+                )
 
-                result = json.loads(content.strip())
-            except json.JSONDecodeError as e:
-                logger.warning(f"Failed to parse JSON response: {e}")
-                result = {"raw_response": content, "parse_error": str(e)}
+                # Track usage
+                self.total_input_tokens += response.usage.input_tokens
+                self.total_output_tokens += response.usage.output_tokens
+                self.call_count += 1
 
-            elapsed = (datetime.utcnow() - start_time).total_seconds()
+                # Extract text content
+                content = response.content[0].text
 
-            return {
-                "success": True,
-                "result": result,
-                "model_version": self.model,
-                "usage": {
-                    "input_tokens": response.usage.input_tokens,
-                    "output_tokens": response.usage.output_tokens,
-                },
-                "elapsed_seconds": elapsed,
-            }
+                # Try to parse as JSON
+                try:
+                    # Handle markdown code blocks
+                    if "```json" in content:
+                        content = content.split("```json")[1].split("```")[0]
+                    elif "```" in content:
+                        content = content.split("```")[1].split("```")[0]
 
-        except Exception as e:
-            logger.error(f"Model call failed: {e}")
-            return {
-                "success": False,
-                "error": str(e),
-                "model_version": self.model,
-            }
+                    result = json.loads(content.strip())
+                except json.JSONDecodeError as e:
+                    logger.warning(f"Failed to parse JSON response: {e}")
+                    result = {"raw_response": content, "parse_error": str(e)}
+
+                elapsed = (datetime.utcnow() - start_time).total_seconds()
+
+                return {
+                    "success": True,
+                    "result": result,
+                    "model_version": self.model,
+                    "usage": {
+                        "input_tokens": response.usage.input_tokens,
+                        "output_tokens": response.usage.output_tokens,
+                    },
+                    "elapsed_seconds": elapsed,
+                    "attempts": attempts,
+                }
+
+            except Exception as e:
+                last_error = e
+
+                # Check if we should retry
+                if attempt >= self.max_retries:
+                    logger.error(f"Model call failed after {attempts} attempts: {e}")
+                    break
+
+                if not is_retryable_error(e):
+                    logger.error(f"Non-retryable error: {e}")
+                    break
+
+                # Calculate backoff and retry
+                delay = calculate_backoff(attempt)
+                logger.warning(
+                    f"Retry {attempt + 1}/{self.max_retries} after {delay:.1f}s: {e}"
+                )
+                self.retry_count += 1
+                time.sleep(delay)
+
+        # All retries exhausted or non-retryable error
+        elapsed = (datetime.utcnow() - start_time).total_seconds()
+        return {
+            "success": False,
+            "error": str(last_error),
+            "model_version": self.model,
+            "elapsed_seconds": elapsed,
+            "attempts": attempts,
+        }
 
     # =========================================================================
     # UNITISATION
@@ -291,7 +349,10 @@ class MCPServer:
             "total_output_tokens": self.total_output_tokens,
             "total_tokens": self.total_input_tokens + self.total_output_tokens,
             "call_count": self.call_count,
+            "retry_count": self.retry_count,
             "model": self.model,
+            "timeout": self.timeout,
+            "max_retries": self.max_retries,
         }
 
     def health_check(self) -> Dict[str, Any]:

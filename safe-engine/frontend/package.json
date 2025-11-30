@@ -7,7 +7,10 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "eval": "cd .. && python eval.py",
+    "eval:verbose": "cd .. && python eval.py --verbose",
+    "eval:dry": "cd .. && python eval.py --dry-run"
   },
   "dependencies": {
     "lucide-react": "^0.555.0",

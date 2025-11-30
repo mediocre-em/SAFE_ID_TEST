@@ -1,0 +1,165 @@
+TECHNOLOGY-FACILITATED ABUSE IN DOMESTIC AND FAMILY VIOLENCE:
+A RESEARCH REPORT
+
+Prepared by: Women's Safety Institute Australia
+Date: September 2023
+Report Number: WSI-2023-07
+
+EXECUTIVE SUMMARY
+
+Technology-facilitated abuse (TFA) has emerged as a significant and growing form of domestic and family violence. This report presents findings from a qualitative study of 45 survivors of domestic violence who experienced technology-facilitated abuse.
+
+Key Findings:
+- 89% of participants reported experiencing location tracking without consent
+- 78% experienced monitoring of phone calls and text messages
+- 67% had their social media accounts accessed without permission
+- 56% reported surveillance through smart home devices
+- 45% discovered covert recording devices in their homes or vehicles
+
+The report provides recommendations for policy reform, technology industry accountability, and service sector response.
+
+1. INTRODUCTION
+
+1.1 Background
+Technology has transformed how we communicate, work, and live. Unfortunately, it has also provided new tools for perpetrators of domestic violence to monitor, control, and abuse their victims.
+
+Technology-facilitated abuse refers to the use of technology to threaten, control, harass, stalk, or abuse an intimate partner. This can include:
+- Surveillance and monitoring
+- Image-based abuse
+- Online harassment
+- Impersonation
+- Doxing (publishing private information)
+- Restricting access to technology
+
+1.2 Research Questions
+This study sought to answer:
+1. What forms of technology-facilitated abuse do survivors experience?
+2. How does technology-facilitated abuse intersect with other forms of coercive control?
+3. What barriers do survivors face in addressing technology-facilitated abuse?
+4. What supports do survivors need?
+
+2. METHODOLOGY
+
+2.1 Participants
+45 women participated in semi-structured interviews between March and July 2023. All participants had experienced domestic violence involving technology-facilitated abuse within the past three years.
+
+2.2 Recruitment
+Participants were recruited through domestic violence support services, online support groups, and community organisations.
+
+2.3 Data Analysis
+Interviews were transcribed and analysed using thematic analysis.
+
+3. FINDINGS
+
+3.1 Forms of Technology-Facilitated Abuse
+
+Location Tracking
+Forty participants (89%) reported that their abuser tracked their location without consent. Methods included:
+- Commercial stalkerware apps installed on phones
+- Built-in phone tracking features (Find My iPhone, Google location sharing) enabled without knowledge
+- GPS trackers placed on vehicles
+- Smart watch tracking
+- Tracking through children's devices
+
+"He always knew where I was. If I went somewhere I hadn't told him about, he would call within minutes asking where I was and why I was there." - Participant 12
+
+Phone and Message Monitoring
+Thirty-five participants (78%) experienced monitoring of their phone communications. This included:
+- Spyware that captured messages and call logs
+- Access to cloud backups (iCloud, Google)
+- Call recording apps
+- Keyloggers
+
+"I found out he had been reading every text message I sent for two years. He knew things I had only told my sister. I felt like nothing was private." - Participant 7
+
+Social Media Surveillance and Impersonation
+Thirty participants (67%) had their social media accounts compromised:
+- Perpetrators accessed accounts using known passwords
+- Accounts were monitored for activities and contacts
+- Messages were sent from victims' accounts
+- Fake accounts were created to monitor victims
+- Posts were made to damage victims' reputations
+
+Smart Home Surveillance
+Twenty-five participants (56%) reported surveillance through smart home devices:
+- Smart speakers recording conversations
+- Smart doorbell cameras monitoring movements
+- Internal security cameras
+- Smart TV cameras
+- Baby monitors
+
+"He could see everything through the Ring doorbell - who visited, when I left, when I came home. Even after I changed the password, he had set up a secret admin account." - Participant 23
+
+Covert Recording Devices
+Twenty participants (45%) discovered covert recording devices:
+- Hidden cameras in the home
+- Audio recording devices in vehicles
+- Cameras disguised as everyday objects
+- Recording devices in children's belongings
+
+3.2 Intersection with Coercive Control
+
+Technology-facilitated abuse was never an isolated form of abuse but always occurred alongside other forms of coercive control.
+
+Financial Abuse
+- Perpetrators used monitoring to enforce financial control
+- Survivors were afraid to access bank accounts or seek financial help
+- Online banking was monitored
+
+Isolation
+- Survivors were afraid to contact family or friends
+- Technology created additional barriers to seeking help
+- Surveillance prevented attendance at support services
+
+Psychological Abuse
+- Constant surveillance created ongoing psychological harm
+- Perpetrators would reveal information gained through surveillance to demonstrate their omniscience
+- Survivors described feeling "paranoid" and unable to trust anyone
+
+"He would casually mention things I had only said to my friend. At first I thought she was telling him, but then I realised he was reading my messages. I couldn't trust anyone." - Participant 31
+
+3.3 Barriers to Addressing Technology-Facilitated Abuse
+
+Technical Knowledge Gap
+Many participants described difficulty understanding how they were being monitored and how to stop it:
+- Limited technical knowledge made it hard to identify surveillance
+- Information about TFA was not readily available
+- Support services lacked technical expertise
+
+"I knew something was wrong but I didn't know how to find it or prove it. The police didn't take it seriously because there was no 'real' evidence." - Participant 18
+
+Service Response
+Participants described mixed experiences with support services:
+- Some services lacked awareness of TFA
+- Technical assistance was rarely available
+- Legal responses were inadequate
+
+4. RECOMMENDATIONS
+
+4.1 For Government
+1. Criminalise installation of surveillance software without consent
+2. Fund specialist technology safety programs
+3. Require domestic violence training for tech industry workers
+4. Mandate tech safety training for all DFV workers
+
+4.2 For Technology Companies
+1. Implement stronger safeguards against stalkerware
+2. Develop detection tools for victims
+3. Provide clear information about privacy settings
+4. Partner with DFV services on safety planning
+
+4.3 For Service Providers
+1. Incorporate technology safety into intake and safety planning
+2. Provide tech safety audits
+3. Partner with technical experts
+4. Develop resources on technology-facilitated abuse
+
+5. CONCLUSION
+
+Technology-facilitated abuse is a serious and prevalent form of domestic violence. It intersects with and enables other forms of coercive control. Comprehensive responses are needed from government, the technology sector, and support services.
+
+ACKNOWLEDGEMENTS
+
+We thank all the survivors who shared their experiences for this research. Their courage and resilience inform our work to end domestic violence.
+
+This research was funded by the Australian Government Department of Social Services.

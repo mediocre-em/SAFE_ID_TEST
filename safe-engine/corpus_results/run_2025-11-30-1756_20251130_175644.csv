@@ -1,0 +1,16 @@
+id,run_label,doc_id,source_path,intel_type,doc_type,jurisdiction,started_at,finished_at,extract_ms,unitise_ms,signals_ms,silos_ms,ttps_ms,patterns_ms,total_ms,chunk_count,event_unit_count,signal_count,pattern_count,ttp_count,status,failure_reason,is_gold_doc,signal_precision,signal_recall,q3_accuracy,q4_accuracy,ttp_precision,created_at
+13,2025-11-30-1756,7,coronial/coronial_sample_001.txt,research,coronial_report,VIC,2025-11-30 06:56:44.954018,2025-11-30 06:56:44.954169,16,18059,,,,,18075,1,0,0,0,0,failed,"malformed array literal: ""[""Q5""]""
+LINE 8: ...bourne', '[""TARGET_1""]', 'high', 'system_record', '[""Q5""]', ...
+                                                             ^
+DETAIL:  ""["" must introduce explicitly-specified array dimensions.
+",False,,,,,,2025-11-30 06:56:44.953222
+14,2025-11-30-1756,8,coronial/coronial_sample_002.txt,research,coronial_report,NSW,2025-11-30 06:56:44.972999,2025-11-30 06:56:44.973002,22,23822,,,,,23844,1,0,0,0,0,failed,"malformed array literal: ""[""Q3"", ""Q4"", ""Q5""]""
+LINE 8: ...TARGET_1"", ""PERP_A""]', 'medium', 'system_record', '[""Q3"", ""Q...
+                                                             ^
+DETAIL:  ""["" must introduce explicitly-specified array dimensions.
+",False,,,,,,2025-11-30 06:56:44.972056
+15,2025-11-30-1756,9,coronial/coronial_sample_003.txt,research,coronial_report,QLD,2025-11-30 06:56:44.979242,2025-11-30 06:56:44.979245,15,23427,,,,,23442,1,0,0,0,0,failed,"malformed array literal: ""[""Q3"", ""Q5""]""
+LINE 8: ...risbane', '[""TARGET_1""]', 'low', 'system_record', '[""Q3"", ""Q...
+                                                             ^
+DETAIL:  ""["" must introduce explicitly-specified array dimensions.
+",False,,,,,,2025-11-30 06:56:44.978262

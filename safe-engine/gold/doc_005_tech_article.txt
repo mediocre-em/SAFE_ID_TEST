@@ -1,0 +1,64 @@
+THE GUARDIAN AUSTRALIA
+Technology Section
+
+Smart Home Devices Being Weaponised by Domestic Abusers, Experts Warn
+By Technology Correspondent
+Published: 14 November 2023
+
+Internet-connected devices designed to make homes safer and more convenient are increasingly being used as tools of domestic abuse, according to researchers and frontline services.
+
+From smart locks and thermostats to baby monitors and fitness trackers, the proliferation of connected devices has created new avenues for perpetrators to monitor, harass, and control their partners.
+
+"What we're seeing is a significant evolution in how technology is used in domestic abuse," said Dr Emma Richards, a researcher at the University of Melbourne's Centre for Family Violence Prevention. "The smart home has become a tool for surveillance and control."
+
+SMART LOCKS AND ACCESS CONTROL
+
+Melbourne mother Jessica (not her real name) discovered her ex-partner had retained administrator access to their smart home system after she asked him to leave.
+
+"He would lock me out of the house remotely. He'd change the temperature to freezing in the middle of the night. He turned the lights on and off to wake me up," she said. "When I changed the Wi-Fi password, he showed up at the house demanding to know why."
+
+Smart locks present particular risks as perpetrators can grant themselves access at will, monitor when victims come and go, and lock victims out of their own homes.
+
+LOCATION TRACKING VIA HIDDEN DEVICES
+
+AirTags and similar Bluetooth trackers have emerged as a significant concern. Originally designed to help people find lost items, these small devices can be hidden in bags, cars, or children's belongings to track victims' movements.
+
+A Victorian DV service reported that in 2023 alone, they assisted 47 women who discovered tracking devices planted by current or former partners. In one case, a woman found three separate trackers: one in her handbag, one in her car, and one sewn into the lining of her daughter's school bag.
+
+"These devices are cheap, small, and difficult to detect," said Sarah Chen, CEO of Safe Steps Family Violence Response Centre. "Apple and Google have made improvements to alert people to unknown trackers, but perpetrators are finding ways around these protections."
+
+SPYWARE AND COVERT MONITORING
+
+Beyond commercial trackers, perpetrators are using stalkerware applications that can be installed on victims' phones to monitor calls, texts, emails, and location data in real time.
+
+A 2023 survey by WESNET found that 99.3% of domestic violence practitioners reported working with clients whose abusers used technology to stalk, monitor, or harass them.
+
+"He installed something on my phone during our relationship," said Melbourne survivor Maria. "For months after I left, he knew everything. He would reference things I'd said in private conversations with friends. He knew when I was talking to a lawyer. It was terrifying."
+
+Security researcher Dr James Liu warns that much stalkerware is marketed deceptively. "These apps are sold as 'employee monitoring' or 'parental control' software. But their real purpose is domestic surveillance. They're designed to be invisible."
+
+SHARED ACCOUNTS AND CLOUD SERVICES
+
+Less sophisticated but equally effective is the abuse of shared accounts. Perpetrators with access to cloud storage, streaming services, or phone family plans can monitor victims' activities, access their data, and track their locations.
+
+"Many women don't realise that their partner can see their location through a shared Google account or Find My iPhone," said Chen. "These features are designed for family safety, but they're routinely exploited."
+
+In some cases, perpetrators have used shared photo storage to access intimate images, then threatened to distribute them if victims sought help or left the relationship.
+
+CHILDREN'S DEVICES AS SURVEILLANCE TOOLS
+
+Children's tablets, smartwatches, and gaming consoles present another vector for abuse. Perpetrators may use parental control features on children's devices to monitor communications between victims and their children, or to track the children's (and by extension, the victim's) location.
+
+"We've seen cases where perpetrators gift children tablets or phones specifically so they can maintain surveillance post-separation," said Dr Richards. "The device becomes a listening device in the victim's home."
+
+WHAT NEEDS TO CHANGE
+
+Experts are calling for technology companies to implement "safety by design" principles that consider the potential for abuse before products reach market.
+
+"Every connected device should have clear documentation about who has access and how to revoke that access," said Chen. "Victims shouldn't need a cybersecurity degree to secure their own home."
+
+The eSafety Commissioner has published guidance for technology-facilitated abuse, and some companies have begun implementing features to detect and alert users to potential stalking.
+
+However, advocates say more needs to be done. "The technology sector moves fast, but support services are under-resourced to keep up," said Dr Richards. "We need ongoing collaboration between tech companies, government, and the domestic violence sector."
+
+For anyone experiencing technology-facilitated abuse, Safe Steps can be reached on 1800 015 188.

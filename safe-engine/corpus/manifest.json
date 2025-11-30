@@ -1,0 +1,182 @@
+[
+  {
+    "path": "../gold/doc_001_coronial.txt",
+    "intel_type": "research",
+    "doc_type": "coronial_report",
+    "jurisdiction": "VIC",
+    "description": "GOLD: Coronial inquest with coercive control pattern",
+    "gold_doc_id": "gold_001"
+  },
+  {
+    "path": "../gold/doc_002_judgement.txt",
+    "intel_type": "research",
+    "doc_type": "court_judgement",
+    "jurisdiction": "FCA",
+    "description": "GOLD: Family Court parenting order",
+    "gold_doc_id": "gold_002"
+  },
+  {
+    "path": "../gold/doc_003_ngo_research.txt",
+    "intel_type": "research",
+    "doc_type": "ngo_report",
+    "jurisdiction": "national",
+    "description": "GOLD: NGO tech-abuse research",
+    "gold_doc_id": "gold_003"
+  },
+  {
+    "path": "../gold/doc_004_lived_experience.txt",
+    "intel_type": "social",
+    "doc_type": "lived_experience",
+    "jurisdiction": null,
+    "description": "GOLD: Survivor testimony",
+    "gold_doc_id": "gold_004"
+  },
+  {
+    "path": "../gold/doc_005_tech_article.txt",
+    "intel_type": "technology",
+    "doc_type": "media_article",
+    "jurisdiction": null,
+    "description": "GOLD: Tech abuse article",
+    "gold_doc_id": "gold_005"
+  },
+  {
+    "path": "coronial/coronial_sample_001.txt",
+    "intel_type": "research",
+    "doc_type": "coronial_report",
+    "jurisdiction": "VIC",
+    "description": "Sample coronial inquest findings"
+  },
+  {
+    "path": "coronial/coronial_sample_002.txt",
+    "intel_type": "research",
+    "doc_type": "coronial_report",
+    "jurisdiction": "NSW",
+    "description": "Coronial findings - DFV homicide"
+  },
+  {
+    "path": "coronial/coronial_sample_003.txt",
+    "intel_type": "research",
+    "doc_type": "coronial_report",
+    "jurisdiction": "QLD",
+    "description": "Coronial inquest with coercive control"
+  },
+  {
+    "path": "judgements/family_court_001.txt",
+    "intel_type": "research",
+    "doc_type": "court_judgement",
+    "jurisdiction": "FCA",
+    "description": "Family Court parenting matter"
+  },
+  {
+    "path": "judgements/family_court_002.txt",
+    "intel_type": "research",
+    "doc_type": "court_judgement",
+    "jurisdiction": "FCA",
+    "description": "Family Court with family violence findings"
+  },
+  {
+    "path": "judgements/sentencing_remarks_001.txt",
+    "intel_type": "research",
+    "doc_type": "sentencing_remarks",
+    "jurisdiction": "VIC",
+    "description": "DFV sentencing with coercive control"
+  },
+  {
+    "path": "ngo_reports/ngo_research_001.txt",
+    "intel_type": "research",
+    "doc_type": "ngo_report",
+    "jurisdiction": "national",
+    "description": "Technology-facilitated abuse research"
+  },
+  {
+    "path": "ngo_reports/ngo_research_002.txt",
+    "intel_type": "research",
+    "doc_type": "ngo_report",
+    "jurisdiction": "VIC",
+    "description": "Financial abuse patterns study"
+  },
+  {
+    "path": "ngo_reports/government_report_001.txt",
+    "intel_type": "research",
+    "doc_type": "government_report",
+    "jurisdiction": "national",
+    "description": "Royal Commission findings excerpt"
+  },
+  {
+    "path": "tech_abuse/tech_article_001.txt",
+    "intel_type": "technology",
+    "doc_type": "media_article",
+    "jurisdiction": null,
+    "description": "Smart home abuse article"
+  },
+  {
+    "path": "tech_abuse/tech_article_002.txt",
+    "intel_type": "technology",
+    "doc_type": "media_article",
+    "jurisdiction": null,
+    "description": "Stalkerware investigation"
+  },
+  {
+    "path": "tech_abuse/spyware_report_001.txt",
+    "intel_type": "technology",
+    "doc_type": "tech_report",
+    "jurisdiction": null,
+    "description": "Spyware in domestic abuse report"
+  },
+  {
+    "path": "lived_experience/survivor_story_001.txt",
+    "intel_type": "social",
+    "doc_type": "lived_experience",
+    "jurisdiction": null,
+    "description": "Survivor testimony - coercive control"
+  },
+  {
+    "path": "lived_experience/survivor_story_002.txt",
+    "intel_type": "social",
+    "doc_type": "lived_experience",
+    "jurisdiction": null,
+    "description": "Survivor account - financial abuse"
+  },
+  {
+    "path": "lived_experience/blog_post_001.txt",
+    "intel_type": "social",
+    "doc_type": "lived_experience",
+    "jurisdiction": null,
+    "description": "Blog post about tech abuse experience"
+  },
+  {
+    "path": "edge_cases/scanned_poor_quality_001.txt",
+    "intel_type": "research",
+    "doc_type": "scanned_document",
+    "jurisdiction": "unknown",
+    "description": "Poor quality OCR output - simulated"
+  },
+  {
+    "path": "edge_cases/scanned_poor_quality_002.txt",
+    "intel_type": "research",
+    "doc_type": "scanned_document",
+    "jurisdiction": "unknown",
+    "description": "Faded document OCR - simulated"
+  },
+  {
+    "path": "mega_docs/annual_report_001.txt",
+    "intel_type": "research",
+    "doc_type": "annual_report",
+    "jurisdiction": "national",
+    "description": "DFV service annual report excerpt"
+  },
+  {
+    "path": "mega_docs/inquiry_report_001.txt",
+    "intel_type": "research",
+    "doc_type": "inquiry_report",
+    "jurisdiction": "QLD",
+    "description": "State inquiry report excerpt"
+  },
+  {
+    "path": "mega_docs/research_paper_001.txt",
+    "intel_type": "research",
+    "doc_type": "academic_paper",
+    "jurisdiction": null,
+    "description": "Long-form academic research paper"
+  }
+]

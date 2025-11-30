@@ -1,0 +1,100 @@
+SMART HOME, DANGEROUS HOME: HOW DOMESTIC ABUSERS USE IoT DEVICES
+
+Published: Technology Review Australia
+Date: 14 September 2023
+Author: Dr. Sarah Chen, Digital Safety Researcher
+
+The Internet of Things promised convenience and connectivity. For survivors of domestic violence, it has become another tool of control.
+
+---
+
+Maria's Story
+
+Maria (not her real name) thought she was safe. After leaving her abusive husband of eight years, she had moved to a new apartment, changed her phone number, and blocked him on all social media. What she didn't realise was that he was still watching.
+
+"The thermostat would change by itself. Lights would turn on and off at strange hours. The TV would switch channels when I wasn't holding the remote," Maria recalls. "I thought I was losing my mind."
+
+Maria wasn't. Her ex-husband had retained access to the smart home devices they had purchased together during the marriage. From his phone, he could control the thermostat, lights, locks, and even the television in her new home.
+
+"He was showing me that even though I had left, he was still in control," Maria says. "It was terrifying."
+
+The Scale of the Problem
+
+Maria's experience is not unique. A 2022 study by the Australian Institute of Family Studies found that 67% of domestic violence practitioners had worked with clients experiencing technology-facilitated abuse involving smart home devices.
+
+Common devices used for abuse include:
+- Smart thermostats
+- Connected door locks
+- Security cameras (including doorbell cameras)
+- Smart speakers (Amazon Echo, Google Home)
+- Smart TVs
+- Baby monitors
+- Connected appliances
+
+The Tactics
+
+Abusers use smart home devices in several ways:
+
+Surveillance
+Security cameras and doorbell cameras allow abusers to monitor a victim's movements, visitors, and daily routine. Some victims report their abusers commenting on who visited or when they left the house - information the abuser could only know through surveillance.
+
+Harassment
+By remotely controlling devices, abusers can create a sense of constant invasion. Changing thermostat settings, turning lights on and off, unlocking doors - these actions serve to remind victims that the abuser can reach them anywhere.
+
+"It's a power play," explains Dr. Jessica Lane, a researcher specialising in technology-facilitated abuse. "The message is: 'I'm still here. I'm still watching. I'm still in control.'"
+
+Creating Doubt
+Some abusers use smart devices to gaslight their victims. By making subtle changes - adjusting the TV volume, changing settings on appliances - they create a situation where the victim doubts their own perception of reality.
+
+Physical Danger
+In some cases, smart device abuse creates physical danger. Abusers have been known to:
+- Unlock doors for themselves or other people
+- Disable smoke detectors
+- Control heating and cooling to dangerous levels
+- Access garage doors
+
+The Access Problem
+
+The fundamental issue is access. When couples set up smart home systems together, both partners typically have app access to control devices. After separation, the victim may:
+- Not know how to remove the abuser's access
+- Not have the login credentials to change settings
+- Not realise the abuser still has access
+- Be unable to afford to replace connected devices
+
+Even when victims do regain control, devices may retain information about routines and preferences that was shared with the abuser.
+
+What Can Be Done?
+
+For Survivors:
+1. Document any suspicious device behaviour
+2. Factory reset all smart devices if safe to do so
+3. Change all passwords and enable two-factor authentication
+4. Consider disconnecting or removing smart devices
+5. Seek help from a domestic violence service with tech safety expertise
+
+For Technology Companies:
+1. Implement clear account separation processes for couples
+2. Provide notifications when devices are accessed remotely
+3. Create emergency "safe mode" features that disable remote access
+4. Partner with DV organisations to develop safety features
+5. Train customer service staff on tech abuse
+
+For Policy Makers:
+1. Include smart device abuse in coercive control legislation
+2. Fund tech safety programs
+3. Require manufacturers to implement safety features
+4. Ensure police are trained to recognise tech-facilitated abuse
+
+Looking Forward
+
+The smart home market continues to grow. By 2025, it is estimated that there will be over 75 billion connected devices worldwide. Without proactive measures from technology companies and policy makers, the potential for abuse will grow accordingly.
+
+"We need to design safety into these products from the beginning," says Dr. Lane. "Right now, the onus is on victims to figure out how to protect themselves. That needs to change."
+
+For Maria, the solution was drastic: she removed all smart devices from her home and went back to manual controls.
+
+"I don't have a smart thermostat anymore. I don't have a video doorbell. I turn my lights on and off with a switch," she says. "It's inconvenient, but it's worth it to feel safe in my own home."
+
+---
+
+If you are experiencing family violence, contact 1800 RESPECT (1800 737 732) for support.

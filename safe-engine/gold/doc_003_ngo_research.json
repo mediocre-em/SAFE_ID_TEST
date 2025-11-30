@@ -1,0 +1,119 @@
+{
+  "doc_id": "gold_003",
+  "doc_type": "ngo_research",
+  "description": "NGO research report on technology-facilitated abuse patterns and prevalence",
+  "expected_signals": [
+    {
+      "signal_id": "gold_003_sig_01",
+      "behaviour_text": "installed tracking applications on their phones without their knowledge",
+      "harm_domains": ["technological", "psychological"],
+      "expected_silos": ["Q1", "Q4"],
+      "expected_ttps": ["TECH.SPYWARE", "TECH.MONITOR"]
+    },
+    {
+      "signal_id": "gold_003_sig_02",
+      "behaviour_text": "He put something on my phone that let him see everything - my texts, my emails, even listen to my calls",
+      "harm_domains": ["technological", "psychological"],
+      "expected_silos": ["Q3", "Q4"],
+      "expected_ttps": ["TECH.SPYWARE", "TECH.MONITOR"]
+    },
+    {
+      "signal_id": "gold_003_sig_03",
+      "behaviour_text": "He knew exactly where I was at all times. Even when I moved to the refuge, he showed up the next day. We found the tracker hidden under the car",
+      "harm_domains": ["technological", "psychological"],
+      "expected_silos": ["Q3", "Q4"],
+      "expected_ttps": ["TECH.TRACK", "STALK.GPS"]
+    },
+    {
+      "signal_id": "gold_003_sig_04",
+      "behaviour_text": "Smart home devices were weaponised. Perpetrators remotely controlling thermostats, lights, and door locks to create fear",
+      "harm_domains": ["technological", "psychological"],
+      "expected_silos": ["Q1", "Q4"],
+      "expected_ttps": ["TECH.IOT", "TECH.CONTROL"]
+    },
+    {
+      "signal_id": "gold_003_sig_05",
+      "behaviour_text": "Monitoring online banking and blocking access to accounts",
+      "harm_domains": ["financial", "technological"],
+      "expected_silos": ["Q1", "Q4"],
+      "expected_ttps": ["FIN.CONTROL", "FIN.ACCESS"]
+    },
+    {
+      "signal_id": "gold_003_sig_06",
+      "behaviour_text": "Using joint accounts to track location through purchase history",
+      "harm_domains": ["financial", "technological"],
+      "expected_silos": ["Q1", "Q4"],
+      "expected_ttps": ["FIN.MONITOR", "TECH.MONITOR"]
+    },
+    {
+      "signal_id": "gold_003_sig_07",
+      "behaviour_text": "Sabotaging employment by sending harassing messages to workplace",
+      "harm_domains": ["financial", "social"],
+      "expected_silos": ["Q1", "Q4"],
+      "expected_ttps": ["FIN.SABOTAGE", "STALK.WORKPLACE"]
+    },
+    {
+      "signal_id": "gold_003_sig_08",
+      "behaviour_text": "transfer all the money out of joint accounts remotely, leaving women with nothing",
+      "harm_domains": ["financial"],
+      "expected_silos": ["Q1", "Q4"],
+      "expected_ttps": ["FIN.DEPRIVE", "FIN.DISSIPATE"]
+    },
+    {
+      "signal_id": "gold_003_sig_09",
+      "behaviour_text": "Creating fake social media profiles to monitor victims",
+      "harm_domains": ["technological", "psychological"],
+      "expected_silos": ["Q1", "Q4"],
+      "expected_ttps": ["TECH.FAKE_PROFILE", "STALK.DIGITAL"]
+    },
+    {
+      "signal_id": "gold_003_sig_10",
+      "behaviour_text": "Using children's devices to maintain surveillance",
+      "harm_domains": ["technological", "psychological"],
+      "expected_silos": ["Q1", "Q4"],
+      "expected_ttps": ["CHILD.WEAPON", "TECH.MONITOR"]
+    },
+    {
+      "signal_id": "gold_003_sig_11",
+      "behaviour_text": "Hacking email accounts to intercept communications with lawyers and services",
+      "harm_domains": ["technological", "legal"],
+      "expected_silos": ["Q1", "Q4"],
+      "expected_ttps": ["TECH.ACCESS", "LEGAL.SABOTAGE"]
+    },
+    {
+      "signal_id": "gold_003_sig_12",
+      "behaviour_text": "he sent me 200 messages a day. Some threatening, some pretending nothing was wrong, some begging",
+      "harm_domains": ["psychological", "technological"],
+      "expected_silos": ["Q3", "Q4"],
+      "expected_ttps": ["TECH.HARASS", "STALK.DIGITAL"]
+    },
+    {
+      "signal_id": "gold_003_sig_13",
+      "behaviour_text": "Filing false reports online to police and child protection",
+      "harm_domains": ["legal"],
+      "expected_silos": ["Q1", "Q5"],
+      "expected_ttps": ["SYS.FALSE_REPORT", "LEGAL.ABUSE"]
+    },
+    {
+      "signal_id": "gold_003_sig_14",
+      "behaviour_text": "Using court systems to continue abuse through vexatious applications",
+      "harm_domains": ["legal", "financial"],
+      "expected_silos": ["Q1", "Q5"],
+      "expected_ttps": ["LEGAL.ABUSE", "SYS.LITIGATION"]
+    },
+    {
+      "signal_id": "gold_003_sig_15",
+      "behaviour_text": "Recording interactions without consent for use in proceedings",
+      "harm_domains": ["technological", "legal"],
+      "expected_silos": ["Q1", "Q4"],
+      "expected_ttps": ["TECH.RECORD", "LEGAL.EVIDENCE"]
+    }
+  ],
+  "thresholds": {
+    "signal_precision_min": 0.75,
+    "signal_recall_min": 0.75,
+    "q3_accuracy_min": 0.70,
+    "q4_accuracy_min": 0.70,
+    "ttp_precision_min": 0.80
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "doc_id": "gold_002",
+  "doc_type": "court_judgement",
+  "description": "Family Court judgement documenting coercive control, immigration threats, and litigation abuse",
+  "expected_signals": [
+    {
+      "signal_id": "gold_002_sig_01",
+      "behaviour_text": "Mr Chen was physically violent on approximately 10-15 occasions. She described being pushed, slapped, and on one occasion strangled",
+      "harm_domains": ["physical"],
+      "expected_silos": ["Q1", "Q4"],
+      "expected_ttps": ["PHYS.ASSAULT", "PHYS.STRANGULATION"]
+    },
+    {
+      "signal_id": "gold_002_sig_02",
+      "behaviour_text": "Mr Chen used the children as a means of control",
+      "harm_domains": ["psychological"],
+      "expected_silos": ["Q1", "Q4"],
+      "expected_ttps": ["CHILD.WEAPON"]
+    },
+    {
+      "signal_id": "gold_002_sig_03",
+      "behaviour_text": "would undermine her authority and tell the children she was crazy and a bad mother",
+      "harm_domains": ["psychological"],
+      "expected_silos": ["Q4"],
+      "expected_ttps": ["PSYCH.UNDERMINE", "CHILD.ALIENATE"]
+    },
+    {
+      "signal_id": "gold_002_sig_04",
+      "behaviour_text": "sending hundreds of messages per day following separation, demanding to know her location",
+      "harm_domains": ["technological", "psychological"],
+      "expected_silos": ["Q1", "Q4"],
+      "expected_ttps": ["TECH.HARASS", "STALK.DIGITAL"]
+    },
+    {
+      "signal_id": "gold_002_sig_05",
+      "behaviour_text": "threatened to report her to immigration authorities if she pursued family violence allegations",
+      "harm_domains": ["legal", "psychological"],
+      "expected_silos": ["Q1", "Q4", "Q5"],
+      "expected_ttps": ["THREAT.DEPORT", "COERCE.IMMIGR"]
+    },
+    {
+      "signal_id": "gold_002_sig_06",
+      "behaviour_text": "He said he would have me deported and keep the children",
+      "harm_domains": ["legal", "psychological"],
+      "expected_silos": ["Q3", "Q4"],
+      "expected_ttps": ["THREAT.CUSTODY", "COERCE.IMMIGR"]
+    },
+    {
+      "signal_id": "gold_002_sig_07",
+      "behaviour_text": "Mr Chen transferred $450,000 from the joint account to his parents account immediately prior to separation",
+      "harm_domains": ["financial"],
+      "expected_silos": ["Q1", "Q4"],
+      "expected_ttps": ["FIN.DISSIPATE", "FIN.HIDE"]
+    },
+    {
+      "signal_id": "gold_002_sig_08",
+      "behaviour_text": "Mr Chen insisted Ms Chen resign from her nursing position",
+      "harm_domains": ["financial", "social"],
+      "expected_silos": ["Q1", "Q4"],
+      "expected_ttps": ["FIN.SABOTAGE", "CC.EMPLOYMENT"]
+    },
+    {
+      "signal_id": "gold_002_sig_09",
+      "behaviour_text": "required her to provide detailed accounts of her daily activities and monitored her phone calls",
+      "harm_domains": ["psychological", "technological"],
+      "expected_silos": ["Q4"],
+      "expected_ttps": ["CC.MONITOR", "TECH.MONITOR"]
+    },
+    {
+      "signal_id": "gold_002_sig_10",
+      "behaviour_text": "Mr Chen has filed 17 applications in this Court",
+      "harm_domains": ["legal", "financial"],
+      "expected_silos": ["Q1", "Q5"],
+      "expected_ttps": ["LEGAL.ABUSE", "SYS.LITIGATION"]
+    },
+    {
+      "signal_id": "gold_002_sig_11",
+      "behaviour_text": "litigation abuse designed to exhaust her financially and emotionally",
+      "harm_domains": ["legal", "financial", "psychological"],
+      "expected_silos": ["Q3", "Q5"],
+      "expected_ttps": ["LEGAL.ABUSE", "SYS.EXHAUST"]
+    },
+    {
+      "signal_id": "gold_002_sig_12",
+      "behaviour_text": "Mr Chen collected the children outside agreed contact times without notice",
+      "harm_domains": ["legal"],
+      "expected_silos": ["Q1", "Q4"],
+      "expected_ttps": ["CHILD.BREACH", "LEGAL.BREACH"]
+    }
+  ],
+  "thresholds": {
+    "signal_precision_min": 0.75,
+    "signal_recall_min": 0.75,
+    "q3_accuracy_min": 0.70,
+    "q4_accuracy_min": 0.70,
+    "ttp_precision_min": 0.80
+  }
+}
