@@ -28,6 +28,13 @@ from backend.utils import hash_text
 from backend.utils.hashing import compute_unit_hash
 from backend.database import get_cursor
 from backend.mcp import get_mcp_server
+from backend.utils.failure_logger import log_exception, log_pipeline_failure, ERROR_NO_CONTENT
+from backend.utils.guardrails import (
+    check_chunk_size,
+    truncate_oversized,
+    check_unit_count,
+    MAX_UNITS_PER_CHUNK,
+)
 
 # Configure logging
 logging.basicConfig(
@@ -113,6 +120,23 @@ def unitise_chunk(chunk: Dict[str, Any], mcp: Any) -> List[Dict[str, Any]]:
         logger.debug(f"Skipping chunk {chunk['chunk_id']} - too short")
         return []
 
+    # Check chunk size and truncate if necessary
+    is_ok, warning = check_chunk_size(
+        text,
+        doc_id=chunk.get('doc_id'),
+        chunk_id=chunk.get('chunk_id')
+    )
+    if not is_ok:
+        # Truncate oversized content
+        text, was_truncated = truncate_oversized(
+            text,
+            doc_id=chunk.get('doc_id')
+        )
+        if was_truncated:
+            logger.warning(f"Chunk {chunk['chunk_id']} was truncated due to size limits")
+    elif warning:
+        logger.info(warning)
+
     # Call MCP to unitise
     result = mcp.unitise_text(
         text=text,
@@ -125,6 +149,17 @@ def unitise_chunk(chunk: Dict[str, Any], mcp: Any) -> List[Dict[str, Any]]:
         return []
 
     units = result.get("result", {}).get("event_units", [])
+
+    # Check for excessive unit count
+    is_ok, warning = check_unit_count(
+        len(units),
+        doc_id=chunk.get('doc_id'),
+        chunk_id=chunk.get('chunk_id')
+    )
+    if not is_ok:
+        # Truncate to max allowed units
+        logger.warning(f"Truncating units from {len(units)} to {MAX_UNITS_PER_CHUNK}")
+        units = units[:MAX_UNITS_PER_CHUNK]
 
     # Calculate offsets within the chunk
     chunk_start = chunk.get("start_offset", 0)
@@ -175,6 +210,20 @@ def store_event_units(doc_id: int, run_id: int, units: List[Dict[str, Any]]) -> 
             else:
                 sensitivity = "low"
 
+            # Get candidate_silos as a list (for PostgreSQL text[] type)
+            candidate_silos = unit.get("candidate_silos", [])
+            if isinstance(candidate_silos, str):
+                # Handle case where it's a JSON string like '["Q5"]'
+                try:
+                    parsed = json.loads(candidate_silos)
+                    if isinstance(parsed, list):
+                        candidate_silos = parsed
+                    else:
+                        candidate_silos = [str(parsed)]
+                except json.JSONDecodeError:
+                    # It's just a plain string like "Q5"
+                    candidate_silos = [candidate_silos]
+
             # Insert event unit
             cursor.execute(
                 """
@@ -199,7 +248,7 @@ def store_event_units(doc_id: int, run_id: int, units: List[Dict[str, Any]]) -> 
                     json.dumps(unit.get("actor_refs", [])),
                     sensitivity,
                     unit.get("evidence_flavour"),
-                    json.dumps(unit.get("candidate_silos", [])),
+                    candidate_silos,  # Pass as list, psycopg2 converts to text[]
                     unit_hash,
                 )
             )
@@ -324,6 +373,14 @@ def process_unitisation_job(job: Job) -> bool:
 
     except Exception as e:
         logger.error(f"Unitisation failed for doc_id={doc_id}: {e}")
+
+        # Log to pipeline_failures table
+        log_exception(
+            doc_id=doc_id,
+            phase='unitise',
+            exception=e,
+            run_id=run_id
+        )
 
         # Update processing run to failed
         with get_cursor() as cursor:

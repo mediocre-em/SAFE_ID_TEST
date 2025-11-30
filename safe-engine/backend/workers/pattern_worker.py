@@ -31,6 +31,7 @@ from backend.queue import get_job_queue, Job, QUEUE_PATTERNS
 from backend.utils.hashing import compute_pattern_hash, hash_payload
 from backend.database import get_cursor
 from backend.database.connection import get_default_tenant_id
+from backend.utils.failure_logger import log_exception
 
 # Configure logging
 logging.basicConfig(
@@ -539,6 +540,14 @@ def process_pattern_job(job: Job) -> bool:
 
     except Exception as e:
         logger.error(f"Pattern detection failed for doc_id={doc_id}: {e}")
+
+        # Log to pipeline_failures table
+        log_exception(
+            doc_id=doc_id,
+            phase='patterns',
+            exception=e,
+            run_id=run_id
+        )
 
         # Update processing run to failed
         with get_cursor() as cursor:

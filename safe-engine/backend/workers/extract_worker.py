@@ -26,6 +26,7 @@ from backend.storage import get_storage_client
 from backend.queue import get_job_queue, Job, QUEUE_EXTRACT
 from backend.utils import hash_text
 from backend.database import get_cursor
+from backend.utils.failure_logger import log_exception, log_pipeline_failure, ERROR_NO_CONTENT, ERROR_BAD_FORMAT
 
 # Configure logging
 logging.basicConfig(
@@ -389,6 +390,14 @@ def process_extraction_job(job: Job) -> bool:
 
     except Exception as e:
         logger.error(f"Extraction failed for doc_id={doc_id}: {e}")
+
+        # Log to pipeline_failures table
+        log_exception(
+            doc_id=doc_id,
+            phase='extract',
+            exception=e,
+            run_id=run_id
+        )
 
         # Update processing run to failed
         with get_cursor() as cursor:

@@ -26,6 +26,7 @@ from backend.database import get_cursor
 from backend.database.connection import get_default_tenant_id
 from backend.mcp import get_mcp_server
 from backend.utils.hashing import compute_silo_hash
+from backend.utils.failure_logger import log_exception
 
 logging.basicConfig(
     level=os.getenv("LOG_LEVEL", "INFO"),
@@ -157,6 +158,8 @@ def process_silo_job(job):
         return True
     except Exception as e:
         logger.error(f"Failed: {e}")
+        # Log to pipeline_failures table
+        log_exception(doc_id=doc_id, phase='silos', exception=e, run_id=run_id)
         with get_cursor() as cursor:
             cursor.execute("UPDATE processing_runs SET finished_at=NOW(), success=FALSE, error_message=%s WHERE run_id=%s", (str(e)[:1000], run_id))
         return False

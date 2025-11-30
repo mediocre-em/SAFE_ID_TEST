@@ -13,12 +13,15 @@ Run with: python -m backend.workers.signal_worker
 """
 import os
 import sys
+import json
 import logging
 import signal
 import time
 import uuid
 from datetime import datetime
 from typing import Optional, List, Dict, Any
+
+from psycopg2.extras import Json
 
 # Add parent directory to path for imports
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
@@ -28,6 +31,8 @@ from backend.utils.hashing import compute_signal_hash, hash_text
 from backend.database import get_cursor
 from backend.database.connection import get_default_tenant_id
 from backend.mcp import get_mcp_server
+from backend.utils.failure_logger import log_exception, log_pipeline_failure, ERROR_NO_SIGNALS
+from backend.enrichment import auto_tag_signal
 
 # Configure logging
 logging.basicConfig(
@@ -123,13 +128,15 @@ def generate_external_id(prefix: str = "sig") -> str:
     return f"{prefix}_{short_uuid}"
 
 
-def store_signals(doc_id: int, run_id: int, signals: List[Dict[str, Any]], tenant_id: str) -> int:
+def store_signals(doc_id: int, run_id: int, signals: List[Dict[str, Any]], tenant_id: str) -> Dict[str, Any]:
     """
     Store signals in the database using the existing signals table schema.
+    After storing, auto-tags each signal with topics and systems.
 
-    Returns count of stored signals.
+    Returns dict with stored_count and enrichment_summary.
     """
     stored_count = 0
+    stored_signals = []  # Track for auto-tagging
 
     with get_cursor() as cursor:
         for sig in signals:
@@ -185,14 +192,14 @@ def store_signals(doc_id: int, run_id: int, signals: List[Dict[str, Any]], tenan
                 (
                     signal_id,
                     'document_ingestion',
-                    {
+                    Json({
                         "doc_id": doc_id,
                         "event_unit_id": sig.get("event_unit_id"),
                         "run_id": run_id,
                         "actor_role": sig.get("actor_role"),
                         "signal_kind": sig.get("signal_kind"),
                         "harm_domains": sig.get("harm_domains", []),
-                    },
+                    }),
                     'extract_worker -> unitise_worker -> signal_worker'
                 )
             )
@@ -217,9 +224,40 @@ def store_signals(doc_id: int, run_id: int, signals: List[Dict[str, Any]], tenan
                     )
 
             stored_count += 1
+            stored_signals.append({
+                'signal_id': signal_id,
+                'external_id': external_id,
+                'content': original_content
+            })
             logger.debug(f"Stored signal {external_id} ({sig.get('signal_kind')})")
 
-    return stored_count
+    # Phase 11: Auto-tag signals with topics and systems
+    enrichment_summary = {
+        'signals_tagged': 0,
+        'topics_applied': 0,
+        'systems_applied': 0
+    }
+
+    for stored in stored_signals:
+        try:
+            result = auto_tag_signal(stored['signal_id'], stored['content'])
+            if result['applied_topics'] or result['applied_systems']:
+                enrichment_summary['signals_tagged'] += 1
+                enrichment_summary['topics_applied'] += len(result['applied_topics'])
+                enrichment_summary['systems_applied'] += len(result['applied_systems'])
+        except Exception as e:
+            logger.warning(f"Auto-tag failed for {stored['external_id']}: {e}")
+
+    if enrichment_summary['signals_tagged'] > 0:
+        logger.info(
+            f"Auto-enrichment: {enrichment_summary['signals_tagged']} signals tagged, "
+            f"{enrichment_summary['topics_applied']} topics, {enrichment_summary['systems_applied']} systems"
+        )
+
+    return {
+        'stored_count': stored_count,
+        'enrichment': enrichment_summary
+    }
 
 
 def process_signal_job(job: Job) -> bool:
@@ -291,8 +329,10 @@ def process_signal_job(job: Job) -> bool:
 
             return True
 
-        # Store signals
-        stored_count = store_signals(doc_id, run_id, all_signals, tenant_id)
+        # Store signals and auto-tag
+        store_result = store_signals(doc_id, run_id, all_signals, tenant_id)
+        stored_count = store_result['stored_count']
+        enrichment = store_result['enrichment']
 
         # Update processing run to success
         with get_cursor() as cursor:
@@ -305,7 +345,11 @@ def process_signal_job(job: Job) -> bool:
                 (run_id,)
             )
 
-            # Add custody chain event
+            # Add custody chain event with enrichment info
+            enrichment_info = ""
+            if enrichment['signals_tagged'] > 0:
+                enrichment_info = f", auto-tagged {enrichment['signals_tagged']} ({enrichment['topics_applied']} topics, {enrichment['systems_applied']} systems)"
+
             cursor.execute(
                 """
                 INSERT INTO custody_chain (doc_id, event_type, event_details, related_run_id)
@@ -313,7 +357,7 @@ def process_signal_job(job: Job) -> bool:
                 """,
                 (
                     doc_id,
-                    f"Created {stored_count} signals from {len(event_units)} event units",
+                    f"Created {stored_count} signals from {len(event_units)} event units{enrichment_info}",
                     run_id
                 )
             )
@@ -340,6 +384,14 @@ def process_signal_job(job: Job) -> bool:
 
     except Exception as e:
         logger.error(f"Signal extraction failed for doc_id={doc_id}: {e}")
+
+        # Log to pipeline_failures table
+        log_exception(
+            doc_id=doc_id,
+            phase='signals',
+            exception=e,
+            run_id=run_id
+        )
 
         # Update processing run to failed
         with get_cursor() as cursor:

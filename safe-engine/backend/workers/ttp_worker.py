@@ -26,6 +26,7 @@ from backend.database import get_cursor
 from backend.database.connection import get_default_tenant_id
 from backend.mcp import get_mcp_server
 from backend.utils.hashing import compute_ttp_mapping_hash, compute_ttp_provenance_hash
+from backend.utils.failure_logger import log_exception
 
 logging.basicConfig(
     level=os.getenv("LOG_LEVEL", "INFO"),
@@ -252,6 +253,8 @@ def process_ttp_job(job: Job) -> bool:
         return True
     except Exception as e:
         logger.error(f"TTP mapping failed for doc_id={doc_id}: {e}")
+        # Log to pipeline_failures table
+        log_exception(doc_id=doc_id, phase='ttps', exception=e, run_id=run_id)
         with get_cursor() as cursor:
             cursor.execute("UPDATE processing_runs SET finished_at=NOW(), success=FALSE, error_message=%s WHERE run_id=%s", (str(e)[:1000], run_id))
             cursor.execute("INSERT INTO custody_chain(doc_id,event_type,event_details,related_run_id) VALUES(%s,%s,%s,%s)",
