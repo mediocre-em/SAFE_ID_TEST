@@ -35,6 +35,7 @@ from .sources_routes import router as sources_router
 from .ingest_routes import router as ingest_router
 from .search_routes import router as search_router
 from .snapshot_routes import router as snapshot_router
+from .enrichment_routes import router as enrichment_router
 
 # Configure logging
 logging.basicConfig(
@@ -121,6 +122,7 @@ app.include_router(sources_router)
 app.include_router(ingest_router)
 app.include_router(search_router)
 app.include_router(snapshot_router)
+app.include_router(enrichment_router)
 
 
 # Pydantic models
