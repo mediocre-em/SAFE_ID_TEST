@@ -65,3 +65,10 @@ build/
 *.bak
 data/
 uploads/
+
+# Local working directories (not tracked in git)
+archive_donotuse/
+enhanced_query/
+files/
+pdf_upload/
+strangulation_research/
