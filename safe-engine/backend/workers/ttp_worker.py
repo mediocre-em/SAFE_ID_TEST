@@ -25,7 +25,7 @@ from backend.queue import get_job_queue, Job, QUEUE_TTPS
 from backend.database import get_cursor
 from backend.database.connection import get_default_tenant_id
 from backend.mcp import get_mcp_server
-from backend.utils.hashing import compute_ttp_mapping_hash
+from backend.utils.hashing import compute_ttp_mapping_hash, compute_ttp_provenance_hash
 
 logging.basicConfig(
     level=os.getenv("LOG_LEVEL", "INFO"),
@@ -130,6 +130,47 @@ def create_signal_ttp_mapping(signal_id: str, ttp_id: str, doc_id: int,
         )
         return cursor.fetchone()["id"]
 
+
+def create_ttp_provenance(signal_id: str, ttp_id: str, doc_id: int,
+                          event_unit_id: int, proof_text: str,
+                          rationale: str, model_version: str = "mcp_mapping_v1") -> int:
+    """
+    Create a TTP provenance record with computed hash.
+
+    Args:
+        signal_id: The signal being documented
+        ttp_id: The TTP that was mapped
+        doc_id: Source document
+        event_unit_id: Source event unit (if known)
+        proof_text: Evidence text (first 500 chars of behaviour)
+        rationale: MCP's reasoning for the mapping
+        model_version: Version of the mapping model
+
+    Returns the provenance ID.
+    """
+    # Compute forensic hash
+    provenance_hash = compute_ttp_provenance_hash(
+        signal_id=signal_id,
+        ttp_id=ttp_id,
+        proof_text=proof_text,
+        rationale=rationale or ""
+    )
+
+    with get_cursor() as cursor:
+        cursor.execute(
+            """
+            INSERT INTO ttp_provenance (
+                signal_id, ttp_id, doc_id, event_unit_id,
+                proof_text, rationale, model_version, hash
+            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+            RETURNING id
+            """,
+            (signal_id, ttp_id, doc_id, event_unit_id,
+             proof_text[:500], rationale, model_version, provenance_hash)
+        )
+        return cursor.fetchone()["id"]
+
+
 def process_ttp_job(job: Job) -> bool:
     """Process a single TTP mapping job."""
     doc_id = job.payload["doc_id"]
@@ -173,6 +214,16 @@ def process_ttp_job(job: Job) -> bool:
                     confidence=confidence,
                     rationale=mapping.get("rationale", ""),
                     context_snippet=beh.get("behaviour_text", "")[:500]
+                )
+
+                # Create TTP provenance record for evidence chain
+                create_ttp_provenance(
+                    signal_id=str(beh["signal_id"]),
+                    ttp_id=ttp_id,
+                    doc_id=doc_id,
+                    event_unit_id=None,  # Behaviour units don't have event_unit_id
+                    proof_text=beh.get("behaviour_text", "")[:500],
+                    rationale=mapping.get("rationale", f"MCP mapped behaviour to {ttp_code}")
                 )
 
                 mapped_count += 1

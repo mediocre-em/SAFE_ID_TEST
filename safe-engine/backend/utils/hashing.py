@@ -152,6 +152,24 @@ def compute_ttp_mapping_hash(signal_id: str, doc_id: int, event_unit_id: int,
     return hash_text(content)
 
 
+def compute_ttp_provenance_hash(signal_id: str, ttp_id: str,
+                                 proof_text: str, rationale: str = "") -> str:
+    """
+    Compute hash for a TTP provenance record.
+
+    Args:
+        signal_id: The signal this provenance is for
+        ttp_id: The TTP being documented
+        proof_text: The evidence text
+        rationale: Explanation of why this TTP was mapped
+
+    Returns:
+        SHA256 hexadecimal digest (64 characters)
+    """
+    content = f"{signal_id}|{ttp_id}|{proof_text}|{rationale or ''}"
+    return hash_text(content)
+
+
 def compute_pattern_hash(pattern_type: str, description: str,
                          signal_ids: list) -> str:
     """
