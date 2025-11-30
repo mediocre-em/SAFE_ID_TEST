@@ -39,3 +39,29 @@ build/
 # OS
 .DS_Store
 Thumbs.db
+
+# SECURITY: Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.cert
+credentials.json
+CREDENTIALS.txt
+
+# Node modules
+node_modules/
+.npm/
+package-lock.json
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+
+# Sensitive data
+*.backup
+*.bak
+data/
+uploads/
